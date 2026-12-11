@@ -22,268 +22,212 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overf
   text-align:center;position:absolute;width:80%;
   opacity:0;transform:translateY(30px);
   transition:all 1.2s ease;letter-spacing:3px;
+  line-height:1.5;
 }
 .i-text.on{opacity:1;transform:translateY(0)}
 #i-logo{
   opacity:0;transform:scale(0.7);
   transition:all 1.5s ease;text-align:center;
-  position:absolute;
+  position:absolute;display:flex;flex-direction:column;align-items:center;gap:15px;
 }
-#i-logo.on{opacity:1;transform:scale(1)}
-#i-logo svg{width:80px;height:80px;fill:white;filter:drop-shadow(0 0 25px white)}
-#i-logo h2{color:white;font-size:2rem;letter-spacing:6px;margin-top:15px}
-#i-bar{
-  position:absolute;bottom:0;left:0;height:3px;
-  background:var(--accent);width:0%;transition:width 0.5s;
-}
-/* ===== END INTRO ===== */
+#i-logo.on{opacity:1;transform:scale(1);filter:drop-shadow(0 0 30px rgba(255,255,255,0.4))}
+#i-logo h2{color:white;font-size:2rem;letter-spacing:8px;font-weight:800}
+#i-bar{position:fixed;bottom:0;left:0;height:3px;background:var(--accent);width:0%;transition:width 0.8s ease}
 
+/* ===== SITE ===== */
 #site{opacity:0;transition:opacity 2s ease}
 
 /* NAV */
 nav{
-  padding:1.2rem 5%;display:flex;
+  padding:1rem 5%;display:flex;
   justify-content:space-between;align-items:center;
-  background:rgba(10,15,24,0.95);backdrop-filter:blur(10px);
+  background:rgba(10,15,24,0.95);backdrop-filter:blur(12px);
   position:sticky;top:0;z-index:1000;
-  border-bottom:1px solid rgba(255,255,255,0.1);
+  border-bottom:1px solid rgba(255,255,255,0.08);
 }
-.logo{display:flex;align-items:center;gap:10px}
-.logo svg{width:42px;height:42px;fill:white}
-.logo span{font-weight:800;font-size:1.4rem;letter-spacing:2px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-name{font-weight:800;font-size:1.3rem;letter-spacing:3px;color:white}
 
 /* HERO */
 .hero{
   padding:100px 5%;text-align:center;
-  background:radial-gradient(circle at center,#1a2533,var(--bg));
+  background:radial-gradient(ellipse at center,#1a2533 0%,var(--bg) 70%);
 }
-.hero h1{font-size:4rem;font-weight:800;margin-bottom:20px}
-.hero p{color:#aaa;font-size:1.2rem;max-width:700px;margin:0 auto 30px}
+.hero h1{font-size:3.8rem;font-weight:800;margin-bottom:20px;line-height:1.2}
+.hero p{color:#aaa;font-size:1.1rem;max-width:650px;margin:0 auto 30px}
 
 /* BUTTONS */
-.btn{
-  background:var(--accent);color:#000;border:none;
-  padding:12px 28px;border-radius:30px;font-weight:700;
-  cursor:pointer;transition:0.3s;font-size:1rem;
-}
-.btn:hover{transform:scale(1.05);box-shadow:0 0 20px var(--accent)}
-.btn-outline{
-  background:transparent;color:white;
-  border:1px solid rgba(255,255,255,0.3);
-  padding:8px 20px;border-radius:20px;
-  cursor:pointer;transition:0.3s;margin:3px;
-}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn{background:var(--accent);color:#000;border:none;padding:12px 28px;border-radius:30px;font-weight:700;cursor:pointer;transition:0.3s;font-size:0.95rem}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(0,210,255,0.5)}
+.btn-ghost{background:rgba(255,255,255,0.05);color:white;border:1px solid rgba(255,255,255,0.15);padding:7px 16px;border-radius:20px;cursor:pointer;transition:0.3s;font-size:0.8rem}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-purple{background:#9b59b6;color:white;border:none;padding:12px 28px;border-radius:30px;font-weight:700;cursor:pointer;transition:0.3s}
 
 /* STATS */
-.stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:20px;padding:40px 5%;
-}
-.stat{
-  background:var(--card);padding:28px;border-radius:18px;
-  text-align:center;border:1px solid rgba(255,255,255,0.08);
-}
-.stat b{font-size:2.5rem;color:var(--accent);display:block}
-.stat span{font-size:0.85rem;color:#888;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;padding:40px 5%}
+.stat{background:var(--card);padding:28px 20px;border-radius:18px;text-align:center;border:1px solid rgba(255,255,255,0.07);transition:0.3s}
+.stat:hover{border-color:var(--accent);transform:translateY(-3px)}
+.stat b{font-size:2.4rem;color:var(--accent);display:block;font-weight:800}
+.stat span{font-size:0.8rem;color:#777;text-transform:uppercase;letter-spacing:1px}
 
-/* RANDOM MSG */
-.random-box{
-  margin:0 5% 40px;padding:30px;
-  background:linear-gradient(135deg,rgba(0,210,255,0.08),rgba(0,0,0,0));
-  border:1px solid rgba(0,210,255,0.2);border-radius:20px;text-align:center;
-}
-.random-box h3{margin-bottom:15px;color:var(--accent)}
-#random-msg{font-size:1.1rem;font-style:italic;min-height:40px;margin-bottom:15px}
+/* RANDOM */
+.random-box{margin:0 5% 50px;padding:35px;background:linear-gradient(135deg,rgba(0,210,255,0.07),rgba(0,0,0,0));border:1px solid rgba(0,210,255,0.2);border-radius:20px;text-align:center}
+.random-box h3{color:var(--accent);margin-bottom:15px;font-size:1.1rem}
+#random-msg{font-size:1.1rem;font-style:italic;color:#ccc;margin-bottom:20px;min-height:30px;line-height:1.6}
 
-/* SECTION */
+/* SECTIONS */
 section{padding:60px 5%}
-.sec-title{text-align:center;font-size:2.5rem;margin-bottom:40px}
-
-/* MESSAGE FORM */
-.msg-form{
-  max-width:600px;margin:0 auto 40px;
-  background:var(--card);padding:25px;border-radius:20px;
-}
-textarea{
-  width:100%;height:100px;background:rgba(0,0,0,0.3);
-  border:1px solid #333;color:white;padding:14px;
-  border-radius:10px;resize:none;margin-bottom:12px;
-  font-size:0.95rem;font-family:'Inter',sans-serif;
-}
-input[type=text]{
-  width:100%;background:rgba(0,0,0,0.3);
-  border:1px solid #333;color:white;padding:12px 14px;
-  border-radius:10px;margin-bottom:12px;font-size:0.95rem;
-}
-
-/* MESSAGES GRID */
-.msg-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-  gap:22px;
-}
-.msg-card{
-  background:var(--card);padding:22px;border-radius:14px;
-  border-left:4px solid var(--accent);
-  animation:fadeUp 0.5s ease;position:relative;
-}
-.msg-card.pinned{border-left-color:gold}
-.pin-badge{
-  background:gold;color:#000;font-size:0.65rem;
-  padding:2px 8px;border-radius:10px;
-  position:absolute;top:10px;right:10px;font-weight:700;
-}
-.msg-text{font-size:1rem;line-height:1.6;margin-bottom:12px}
-.msg-meta{font-size:0.75rem;color:#555;margin-bottom:12px}
-.reactions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.react{
-  background:rgba(255,255,255,0.05);border:none;
-  color:white;padding:5px 10px;border-radius:8px;
-  cursor:pointer;font-size:0.8rem;transition:0.2s;
-}
-.react:hover{background:rgba(0,210,255,0.15)}
-.share-row{display:flex;gap:6px;flex-wrap:wrap}
-
-/* LETTERS */
-.letters-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-  gap:18px;margin-top:30px;
-}
-.letter-card{
-  background:var(--card);padding:20px;border-radius:12px;
-  border-top:3px solid #9b59b6;
-}
+.sec-title{text-align:center;font-size:2.3rem;font-weight:800;margin-bottom:40px}
 
 /* GLOBE */
-.globe-wrap{text-align:center;padding:40px 5%}
-.globe-wrap svg{width:300px;height:300px;animation:spin 20s linear infinite}
-@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.globe-wrap{text-align:center;padding:50px 5%}
+.globe-wrap svg{animation:spin 25s linear infinite;filter:drop-shadow(0 0 15px rgba(0,210,255,0.3))}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
-/* QUOTES */
-.quote-box{
-  background:var(--card);padding:40px;border-radius:20px;
-  text-align:center;max-width:700px;margin:0 auto;
-}
-.quote-text{font-size:1.4rem;font-style:italic;margin-bottom:20px;line-height:1.7}
-.quote-nav{display:flex;justify-content:center;gap:15px;margin-top:20px}
+/* MSG FORM */
+.msg-form{max-width:600px;margin:0 auto 40px;background:var(--card);padding:28px;border-radius:20px;border:1px solid rgba(255,255,255,0.07)}
+textarea{width:100%;height:110px;background:rgba(0,0,0,0.3);border:1px solid #333;color:white;padding:14px;border-radius:12px;resize:none;margin-bottom:12px;font-family:'Inter',sans-serif;font-size:0.95rem}
+textarea:focus{outline:none;border-color:var(--accent)}
+input[type=text]{width:100%;background:rgba(0,0,0,0.3);border:1px solid #333;color:white;padding:12px 14px;border-radius:12px;margin-bottom:12px;font-size:0.95rem;font-family:'Inter',sans-serif}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
 
-/* QUIZ */
-.quiz-box{
-  background:var(--card);padding:30px;border-radius:20px;
-  max-width:600px;margin:0 auto;text-align:center;
-}
-.quiz-opt{
-  display:block;width:100%;margin:8px 0;
-  background:rgba(255,255,255,0.05);color:white;
-  border:1px solid rgba(255,255,255,0.1);
-  padding:12px 20px;border-radius:10px;
-  cursor:pointer;transition:0.3s;text-align:left;
-}
-.quiz-opt:hover{border-color:var(--accent);background:rgba(0,210,255,0.08)}
+/* MSG GRID */
+.msg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.msg-card{background:var(--card);padding:22px;border-radius:14px;border-left:4px solid var(--accent);position:relative;animation:slideIn 0.4s ease}
+.msg-card.pinned{border-left-color:gold;background:rgba(255,215,0,0.04)}
+@keyframes slideIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.pin-badge{background:gold;color:#000;font-size:0.65rem;padding:3px 10px;border-radius:10px;position:absolute;top:12px;right:12px;font-weight:700}
+.msg-text{font-size:0.95rem;line-height:1.65;margin-bottom:10px}
+.msg-meta{font-size:0.75rem;color:#555;margin-bottom:12px}
+.reactions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.react{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:white;padding:5px 11px;border-radius:8px;cursor:pointer;font-size:0.8rem;transition:0.2s}
+.react:hover{background:rgba(0,210,255,0.15);border-color:var(--accent)}
+.share-row{display:flex;gap:7px;flex-wrap:wrap}
+
+/* LETTERS */
+.letters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:30px}
+.letter-card{background:var(--card);padding:20px;border-radius:12px;border-top:3px solid #9b59b6;animation:slideIn 0.4s ease}
 
 /* CHALLENGE */
-.challenge-card{
-  background:linear-gradient(135deg,#1a2533,#0a0f18);
-  padding:40px;border-radius:25px;text-align:center;
-  border:1px solid rgba(0,210,255,0.15);
-}
-.challenge-text{
-  font-size:1.4rem;color:var(--accent);
-  margin:20px 0;font-weight:600;
-}
+.challenge-card{background:linear-gradient(135deg,#16202e,var(--bg));padding:45px;border-radius:25px;text-align:center;border:1px solid rgba(0,210,255,0.12)}
+.challenge-txt{font-size:1.4rem;color:var(--accent);margin:20px 0;font-weight:600;line-height:1.5}
 
-/* STAND TOGETHER */
-.stand-box{
-  background:linear-gradient(135deg,rgba(0,210,255,0.1),rgba(0,0,0,0));
-  border:1px solid rgba(0,210,255,0.2);
-  border-radius:25px;padding:50px;text-align:center;
-  margin:40px 5%;
-}
+/* STAND */
+.stand-box{background:linear-gradient(135deg,rgba(0,210,255,0.08),rgba(0,0,0,0));border:1px solid rgba(0,210,255,0.18);border-radius:25px;padding:50px;text-align:center;margin:0 5% 40px}
 .stand-count{font-size:4rem;font-weight:800;color:var(--accent);display:block;margin:20px 0}
 
+/* QUOTES */
+.quote-box{background:var(--card);padding:45px;border-radius:22px;text-align:center;max-width:700px;margin:0 auto;border:1px solid rgba(255,255,255,0.07)}
+.quote-txt{font-size:1.35rem;font-style:italic;line-height:1.75;margin-bottom:15px}
+.quote-nav{display:flex;justify-content:center;gap:15px;margin-top:25px}
+
 /* PLEDGE */
-.pledge-box{
-  background:var(--card);border-radius:25px;
-  padding:50px;text-align:center;
-}
+.pledge-box{background:var(--card);border-radius:25px;padding:50px;text-align:center;border:1px solid rgba(155,89,182,0.2)}
 .pledge-count{font-size:3rem;font-weight:800;color:#9b59b6;display:block;margin:15px 0}
 
+/* QUIZ */
+.quiz-box{background:var(--card);padding:35px;border-radius:22px;max-width:600px;margin:0 auto;text-align:center}
+.quiz-opt{display:block;width:100%;margin:8px 0;background:rgba(255,255,255,0.04);color:white;border:1px solid rgba(255,255,255,0.1);padding:13px 20px;border-radius:10px;cursor:pointer;transition:0.25s;text-align:left;font-size:0.95rem}
+.quiz-opt:hover{border-color:var(--accent);background:rgba(0,210,255,0.08);color:var(--accent)}
+
 /* FOOTER */
-footer{
-  padding:60px 5%;text-align:center;
-  border-top:1px solid rgba(255,255,255,0.08);
-  margin-top:80px;
-}
-.footer-quote{font-size:1.1rem;color:#888;font-style:italic;max-width:600px;margin:0 auto 20px}
-.admin-gear{
-  color:rgba(255,255,255,0.05);cursor:pointer;
-  font-size:0.8rem;margin-top:20px;user-select:none;
-}
+footer{padding:60px 5%;text-align:center;border-top:1px solid rgba(255,255,255,0.07);margin-top:80px}
+.footer-quote{font-size:1.05rem;color:#777;font-style:italic;max-width:580px;margin:0 auto 20px;line-height:1.7}
+.admin-gear{color:rgba(255,255,255,0.04);cursor:pointer;font-size:0.75rem;margin-top:25px;user-select:none}
 
-/* ADMIN MODAL */
-#admin-modal{
-  display:none;position:fixed;top:0;left:0;
-  width:100%;height:100%;background:rgba(0,0,0,0.97);
-  z-index:50000;padding:40px;overflow-y:auto;
-}
-.admin-msg-row{
-  background:#1a1a1a;padding:12px 16px;
-  border-radius:8px;margin-bottom:8px;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;flex-wrap:wrap;
-}
-.del-btn{background:#e74c3c;color:white;border:none;padding:5px 12px;border-radius:6px;cursor:pointer}
-.pin-btn{background:#f39c12;color:black;border:none;padding:5px 12px;border-radius:6px;cursor:pointer}
+/* ADMIN */
+#admin-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.97);z-index:50000;padding:40px;overflow-y:auto}
+.admin-row{background:#111;padding:14px 18px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #222}
+.del-btn{background:#e74c3c;color:white;border:none;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:0.85rem}
+.pin-btn{background:#f39c12;color:#000;border:none;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:0.85rem}
 
-@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero h1{font-size:2.4rem}
+  .i-text{font-size:1.6rem}
+  #i-logo h2{font-size:1.4rem}
+}
 </style>
 </head>
 <body>
 
-<!-- ===== CINEMATIC INTRO ===== -->
+<!-- ============ CINEMATIC INTRO ============ -->
 <div id="intro">
   <div class="i-text" id="t1">Peace is not just a word...</div>
   <div class="i-text" id="t2">It is a journey we take together.</div>
-  <div class="i-text" id="t3" style="font-weight:800;font-size:3rem;letter-spacing:4px">Get ready for something unprecedented.</div>
+  <div class="i-text" id="t3" style="font-weight:800;font-size:3rem">Get ready for something<br><span style="color:#00d2ff">unprecedented.</span></div>
   <div id="i-logo">
-    <svg viewBox="0 0 100 100">
-      <polygon points="50,5 15,90 30,80 50,88 70,80 85,90" fill="white"/>
-      <circle cx="38" cy="42" r="4" fill="#0a0f18"/>
-      <circle cx="62" cy="42" r="4" fill="#0a0f18"/>
-      <ellipse cx="50" cy="58" rx="8" ry="5" fill="#0a0f18"/>
+    <!-- BEAUTIFUL WHITE FOX SVG FOR INTRO -->
+    <svg width="120" height="120" viewBox="0 0 100 110" fill="none">
+      <!-- Left ear -->
+      <polygon points="18,58 28,8 46,50" fill="white"/>
+      <polygon points="22,54 30,18 42,48" fill="#1a3a4a"/>
+      <!-- Right ear -->
+      <polygon points="82,58 72,8 54,50" fill="white"/>
+      <polygon points="78,54 70,18 58,48" fill="#1a3a4a"/>
+      <!-- Head -->
+      <ellipse cx="50" cy="68" rx="36" ry="32" fill="white"/>
+      <!-- Cheek puffs -->
+      <ellipse cx="16" cy="74" rx="12" ry="9" fill="white"/>
+      <ellipse cx="84" cy="74" rx="12" ry="9" fill="white"/>
+      <!-- Eyes -->
+      <ellipse cx="37" cy="61" rx="6" ry="7" fill="#0a1520"/>
+      <ellipse cx="63" cy="61" rx="6" ry="7" fill="#0a1520"/>
+      <!-- Eye shine -->
+      <circle cx="40" cy="58" r="2.2" fill="white"/>
+      <circle cx="66" cy="58" r="2.2" fill="white"/>
+      <!-- Snout area -->
+      <ellipse cx="50" cy="78" rx="13" ry="9" fill="#f0f0f0"/>
+      <!-- Nose -->
+      <ellipse cx="50" cy="73" rx="4.5" ry="3" fill="#0a1520"/>
+      <!-- Mouth -->
+      <path d="M45,78 Q50,84 55,78" stroke="#0a1520" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Whisker lines -->
+      <line x1="20" y1="74" x2="36" y2="76" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+      <line x1="20" y1="78" x2="36" y2="78" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+      <line x1="80" y1="74" x2="64" y2="76" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+      <line x1="80" y1="78" x2="64" y2="78" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
     </svg>
     <h2>SNOWFOX PEACE</h2>
   </div>
   <div id="i-bar"></div>
 </div>
-<!-- ===== END INTRO ===== -->
+<!-- ============ END INTRO ============ -->
 
-<!-- ===== MAIN SITE ===== -->
+<!-- ============ MAIN SITE ============ -->
 <div id="site">
 
   <nav>
     <div class="logo">
-      <svg viewBox="0 0 100 100">
-        <polygon points="50,5 15,90 30,80 50,88 70,80 85,90" fill="white"/>
-        <circle cx="38" cy="42" r="4" fill="#0a0f18"/>
-        <circle cx="62" cy="42" r="4" fill="#0a0f18"/>
-        <ellipse cx="50" cy="58" rx="8" ry="5" fill="#0a0f18"/>
+      <!-- BEAUTIFUL WHITE FOX SVG FOR NAV -->
+      <svg width="42" height="42" viewBox="0 0 100 110" fill="none">
+        <polygon points="18,58 28,8 46,50" fill="white"/>
+        <polygon points="22,54 30,18 42,48" fill="#0a0f18"/>
+        <polygon points="82,58 72,8 54,50" fill="white"/>
+        <polygon points="78,54 70,18 58,48" fill="#0a0f18"/>
+        <ellipse cx="50" cy="68" rx="36" ry="32" fill="white"/>
+        <ellipse cx="16" cy="74" rx="12" ry="9" fill="white"/>
+        <ellipse cx="84" cy="74" rx="12" ry="9" fill="white"/>
+        <ellipse cx="37" cy="61" rx="6" ry="7" fill="#0a0f18"/>
+        <ellipse cx="63" cy="61" rx="6" ry="7" fill="#0a0f18"/>
+        <circle cx="40" cy="58" r="2.2" fill="white"/>
+        <circle cx="66" cy="58" r="2.2" fill="white"/>
+        <ellipse cx="50" cy="78" rx="13" ry="9" fill="#f0f0f0"/>
+        <ellipse cx="50" cy="73" rx="4.5" ry="3" fill="#0a0f18"/>
+        <path d="M45,78 Q50,84 55,78" stroke="#0a0f18" stroke-width="1.5" fill="none" stroke-linecap="round"/>
       </svg>
-      <span>SNOWFOX</span>
+      <span class="logo-name">SNOWFOX</span>
     </div>
-    <span style="color:#666;font-size:0.9rem">English Project 2026</span>
+    <span style="color:#555;font-size:0.85rem">2nd Year English Project 2026</span>
   </nav>
 
   <header class="hero">
-    <h1>🌍 One World, One Heart.</h1>
+    <h1>🌍 One World,<br>One Heart.</h1>
     <p>A digital sanctuary for global peace. Join thousands of voices standing together for a better 2026.</p>
     <button class="btn" onclick="document.getElementById('wall').scrollIntoView({behavior:'smooth'})">Join the Movement ↓</button>
   </header>
 
-  <!-- STATS -->
+  <!-- GLOBAL IMPACT COUNTER -->
   <div class="stats">
     <div class="stat"><b id="s-msg">0</b><span>Messages of Hope</span></div>
     <div class="stat"><b id="s-stand">0</b><span>Standing Together</span></div>
@@ -294,29 +238,32 @@ footer{
   <!-- RANDOM MESSAGE -->
   <div class="random-box">
     <h3>✨ Message of the Moment</h3>
-    <p id="random-msg">Loading a message for you...</p>
+    <p id="random-msg">Loading a peace message for you...</p>
     <button class="btn" onclick="showRandom()">New Message 🔄</button>
   </div>
 
-  <!-- GLOBE -->
+  <!-- ONE WORLD GLOBE -->
   <div class="globe-wrap">
     <h2 class="sec-title">🌐 One World Globe</h2>
-    <svg viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(0,210,255,0.3)" stroke-width="1.5"/>
-      <ellipse cx="100" cy="100" rx="90" ry="35" fill="none" stroke="rgba(0,210,255,0.2)" stroke-width="1"/>
-      <ellipse cx="100" cy="100" rx="55" ry="90" fill="none" stroke="rgba(0,210,255,0.2)" stroke-width="1"/>
-      <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(0,210,255,0.15)" stroke-width="1"/>
-      <line x1="100" y1="10" x2="100" y2="190" stroke="rgba(0,210,255,0.15)" stroke-width="1"/>
-      <circle cx="80" cy="70" r="4" fill="var(--accent)" id="dot1"/>
-      <circle cx="130" cy="90" r="4" fill="var(--accent)" id="dot2"/>
-      <circle cx="60" cy="130" r="4" fill="var(--accent)" id="dot3"/>
-      <circle cx="150" cy="60" r="4" fill="var(--accent)" id="dot4"/>
-      <circle cx="100" cy="150" r="4" fill="var(--accent)" id="dot5"/>
+    <svg width="280" height="280" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(0,210,255,0.25)" stroke-width="1.5"/>
+      <ellipse cx="100" cy="100" rx="88" ry="34" fill="none" stroke="rgba(0,210,255,0.18)" stroke-width="1"/>
+      <ellipse cx="100" cy="100" rx="52" ry="88" fill="none" stroke="rgba(0,210,255,0.18)" stroke-width="1"/>
+      <ellipse cx="100" cy="100" rx="88" ry="60" fill="none" stroke="rgba(0,210,255,0.1)" stroke-width="1"/>
+      <line x1="12" y1="100" x2="188" y2="100" stroke="rgba(0,210,255,0.12)" stroke-width="1"/>
+      <line x1="100" y1="12" x2="100" y2="188" stroke="rgba(0,210,255,0.12)" stroke-width="1"/>
+      <circle cx="75" cy="68" r="5" fill="#00d2ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="135" cy="85" r="5" fill="#00d2ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="58" cy="128" r="5" fill="#00d2ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="148" cy="55" r="5" fill="#00d2ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="100" cy="148" r="5" fill="#00d2ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="45" cy="88" r="4" fill="#9b59b6" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.5s" repeatCount="indefinite"/></circle>
+      <circle cx="160" cy="118" r="4" fill="#9b59b6" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.8s" repeatCount="indefinite"/></circle>
     </svg>
-    <p style="color:#888;margin-top:15px">Each dot represents voices of peace around the world</p>
+    <p style="color:#555;margin-top:10px">Every glowing dot is a voice of peace</p>
   </div>
 
-  <!-- PEACE WALL -->
+  <!-- GLOBAL PEACE WALL -->
   <section id="wall">
     <h2 class="sec-title">🕊️ Global Peace Wall</h2>
     <div class="msg-form">
@@ -328,44 +275,44 @@ footer{
   </section>
 
   <!-- LETTERS TO STRANGERS -->
-  <section style="background:rgba(155,89,182,0.05);border-radius:25px;margin:0 5%">
+  <section style="background:rgba(155,89,182,0.04);border-radius:30px;margin:0 2%">
     <h2 class="sec-title">💌 Letters to Strangers</h2>
     <div class="msg-form">
-      <textarea id="letter-input" placeholder="Write a kind letter to someone you've never met..."></textarea>
-      <button class="btn" style="width:100%;background:#9b59b6" onclick="postLetter()">Send Your Letter 💌</button>
+      <textarea id="letter-input" placeholder="Write a kind anonymous letter to someone you've never met..."></textarea>
+      <button class="btn-purple" style="width:100%" onclick="postLetter()">Send Your Letter 💌</button>
     </div>
     <div class="letters-grid" id="letters-display"></div>
   </section>
 
-  <!-- DAILY CHALLENGE -->
+  <!-- DAILY PEACE CHALLENGE -->
   <section>
     <h2 class="sec-title">⚡ Daily Peace Challenge</h2>
     <div class="challenge-card">
-      <p style="color:#888">Today's challenge is:</p>
-      <p class="challenge-text" id="challenge-txt">Loading...</p>
-      <p style="color:#888;margin-bottom:20px">Completions today: <b id="challenge-count" style="color:var(--accent)">0</b></p>
-      <button class="btn" onclick="completeChallenge()">✅ I Completed This!</button>
+      <p style="color:#888;margin-bottom:5px">Today's challenge:</p>
+      <p class="challenge-txt" id="challenge-txt">Loading...</p>
+      <p style="color:#666;margin-bottom:25px">Completed today: <b id="challenge-count" style="color:var(--accent)">0</b> people</p>
+      <button class="btn" onclick="completeChallenge()">✅ I Did This!</button>
     </div>
   </section>
 
   <!-- WE STAND TOGETHER -->
   <div class="stand-box">
-    <h2>🤝 We Stand Together</h2>
-    <p style="color:#888;margin-top:10px">Click to show you stand for peace</p>
+    <h2 style="font-size:2rem">🤝 We Stand Together</h2>
+    <p style="color:#777;margin-top:12px">Press the button to show you stand for peace</p>
     <span class="stand-count" id="stand-count">0</span>
-    <p style="color:#888;margin-bottom:25px">people standing together</p>
+    <p style="color:#666;margin-bottom:28px">people are standing together right now</p>
     <button class="btn" onclick="standTogether()">I Stand for Peace 🕊️</button>
   </div>
 
-  <!-- QUOTES -->
+  <!-- INSPIRATIONAL QUOTES -->
   <section>
     <h2 class="sec-title">💬 Inspirational Quotes</h2>
     <div class="quote-box">
-      <p class="quote-text" id="quote-text">Loading quote...</p>
-      <p id="quote-author" style="color:#888"></p>
+      <p class="quote-txt" id="quote-txt">Loading...</p>
+      <p id="quote-auth" style="color:#666;font-size:0.9rem"></p>
       <div class="quote-nav">
-        <button class="btn-outline" onclick="prevQuote()">← Prev</button>
-        <button class="btn-outline" onclick="nextQuote()">Next →</button>
+        <button class="btn-ghost" onclick="prevQ()">← Previous</button>
+        <button class="btn-ghost" onclick="nextQ()">Next →</button>
       </div>
     </div>
   </section>
@@ -374,10 +321,10 @@ footer{
   <section>
     <h2 class="sec-title">✊ Peace Pledge</h2>
     <div class="pledge-box">
-      <p>I pledge to spread peace, kindness and understanding in my community.</p>
+      <p style="color:#aaa;font-size:1.05rem;max-width:500px;margin:0 auto">"I pledge to spread peace, kindness and understanding — starting with myself and my community."</p>
       <span class="pledge-count" id="pledge-count">0</span>
-      <p style="color:#888;margin-bottom:25px">people have taken the pledge</p>
-      <button class="btn" style="background:#9b59b6" onclick="takePledge()" id="pledge-btn">Take the Pledge ✊</button>
+      <p style="color:#666;margin-bottom:28px">people have signed this pledge</p>
+      <button class="btn-purple" onclick="takePledge()" id="pledge-btn">Take the Pledge ✊</button>
     </div>
   </section>
 
@@ -385,17 +332,25 @@ footer{
   <section>
     <h2 class="sec-title">🧠 Peace Quiz</h2>
     <div class="quiz-box" id="quiz-box">
-      <p style="color:#888;margin-bottom:20px">Discover your role in global harmony</p>
+      <p style="color:#888;margin-bottom:25px">Answer 8 questions and discover your peace title</p>
       <button class="btn" onclick="startQuiz()">Start the Quiz 🚀</button>
     </div>
   </section>
 
   <footer>
-    <svg style="width:50px;height:50px;fill:white;opacity:0.3;margin-bottom:20px" viewBox="0 0 100 100">
-      <polygon points="50,5 15,90 30,80 50,88 70,80 85,90" fill="white"/>
+    <!-- WHITE FOX IN FOOTER -->
+    <svg width="55" height="55" viewBox="0 0 100 110" fill="none" style="opacity:0.25;margin-bottom:18px">
+      <polygon points="18,58 28,8 46,50" fill="white"/>
+      <polygon points="82,58 72,8 54,50" fill="white"/>
+      <ellipse cx="50" cy="68" rx="36" ry="32" fill="white"/>
+      <ellipse cx="16" cy="74" rx="12" ry="9" fill="white"/>
+      <ellipse cx="84" cy="74" rx="12" ry="9" fill="white"/>
+      <ellipse cx="37" cy="61" rx="6" ry="7" fill="#0a0f18"/>
+      <ellipse cx="63" cy="61" rx="6" ry="7" fill="#0a0f18"/>
+      <ellipse cx="50" cy="73" rx="4.5" ry="3" fill="#0a0f18"/>
     </svg>
     <p class="footer-quote">"You came here as a stranger. You leave here as part of something bigger."</p>
-    <p style="color:#444;margin-top:10px">SnowFox Peace Project &copy; 2026</p>
+    <p style="color:#333;margin-top:12px;font-size:0.9rem">SnowFox Peace Project &copy; 2026</p>
     <div class="admin-gear" onclick="adminLogin()">⚙</div>
   </footer>
 
@@ -403,18 +358,18 @@ footer{
 
 <!-- ADMIN MODAL -->
 <div id="admin-modal">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px">
-    <h2>🛡️ Admin Dashboard</h2>
-    <button onclick="document.getElementById('admin-modal').style.display='none'" style="background:#e74c3c;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer">✕ Close</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;flex-wrap:wrap;gap:10px">
+    <h2 style="color:var(--accent)">🛡️ Admin Dashboard — SnowFox Peace</h2>
+    <button onclick="document.getElementById('admin-modal').style.display='none'" style="background:#e74c3c;color:white;border:none;padding:10px 22px;border-radius:8px;cursor:pointer;font-weight:700">✕ Exit</button>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:30px">
+  <div class="stats" style="padding:0 0 30px">
     <div class="stat"><b id="a-msg">-</b><span>Messages</span></div>
     <div class="stat"><b id="a-pledge">-</b><span>Pledges</span></div>
     <div class="stat"><b id="a-stand">-</b><span>Stand Count</span></div>
     <div class="stat"><b id="a-letters">-</b><span>Letters</span></div>
   </div>
-  <button onclick="exportData()" style="background:#27ae60;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;margin-bottom:20px">📥 Export JSON</button>
-  <h3 style="margin-bottom:15px">All Messages</h3>
+  <button onclick="exportData()" style="background:#27ae60;color:white;border:none;padding:10px 22px;border-radius:8px;cursor:pointer;font-weight:700;margin-bottom:25px">📥 Export All Messages (JSON)</button>
+  <h3 style="margin-bottom:15px;color:#aaa">All Messages</h3>
   <div id="admin-list"></div>
 </div>
 
@@ -433,7 +388,9 @@ const app=initializeApp({
 });
 const db=getDatabase(app);
 
-/* ===== CINEMATIC INTRO ===== */
+/* ===========================
+   CINEMATIC INTRO TIMING
+   =========================== */
 const t1=document.getElementById('t1');
 const t2=document.getElementById('t2');
 const t3=document.getElementById('t3');
@@ -445,89 +402,110 @@ const site=document.getElementById('site');
 function show(el){el.classList.add('on')}
 function hide(el){el.classList.remove('on')}
 
-setTimeout(()=>{show(t1);ibar.style.width='25%'},500);
+// Scene 1
+setTimeout(()=>{show(t1);ibar.style.width='20%'},500);
 setTimeout(()=>hide(t1),2800);
-setTimeout(()=>{show(t2);ibar.style.width='50%'},3800);
-setTimeout(()=>hide(t2),6000);
-setTimeout(()=>{show(t3);ibar.style.width='75%'},7000);
-setTimeout(()=>hide(t3),9500);
-setTimeout(()=>{show(ilogo);ibar.style.width='100%'},10500);
+// Scene 2
+setTimeout(()=>{show(t2);ibar.style.width='45%'},3800);
+setTimeout(()=>hide(t2),6200);
+// Scene 3
+setTimeout(()=>{show(t3);ibar.style.width='70%'},7200);
+setTimeout(()=>hide(t3),9800);
+// Logo
+setTimeout(()=>{show(ilogo);ibar.style.width='100%'},10800);
+// Open site
 setTimeout(()=>{
   intro.style.opacity='0';
   site.style.opacity='1';
-  setTimeout(()=>intro.style.display='none',1500);
-},13500);
-/* ===== END INTRO ===== */
+  setTimeout(()=>{intro.style.display='none'},1600);
+},14000);
 
-/* ===== BAD WORDS FILTER ===== */
+/* ===========================
+   BAD WORDS FILTER
+   =========================== */
 const BAD=['stupid','idiot','hate','kill','ugly','dumb','damn','hell','loser','moron','die','murder','terror','violence','bomb','gun','drugs'];
-function clean(t){let r=t;BAD.forEach(w=>r=r.replace(new RegExp(w,'gi'),'***'));return r;}
+function clean(t){let r=t;BAD.forEach(w=>{r=r.replace(new RegExp(w,'gi'),'***')});return r}
 
-/* ===== MESSAGES ===== */
-let allMessages={};
+/* ===========================
+   GLOBAL PEACE WALL
+   =========================== */
+let allMsgs={};
+
 window.postMessage=()=>{
   const t=document.getElementById('msg-input').value.trim();
   const n=document.getElementById('msg-name').value.trim()||'Anonymous';
-  if(!t||t.length<3)return;
-  push(ref(db,'messages'),{text:clean(t),name:n,time:Date.now(),pinned:false,reactions:{dove:0,heart:0,clap:0,earth:0,star:0}});
+  if(!t||t.length<3){alert('Please write a message first!');return}
+  push(ref(db,'messages'),{
+    text:clean(t),name:n,time:Date.now(),
+    pinned:false,
+    reactions:{dove:0,heart:0,clap:0,earth:0,star:0}
+  });
   document.getElementById('msg-input').value='';
   document.getElementById('msg-name').value='';
 };
 
 onValue(ref(db,'messages'),snap=>{
-  allMessages={};
+  allMsgs={};
   const c=document.getElementById('msg-display');
   c.innerHTML='';
-  if(!snap.val())return;
-  allMessages=snap.val();
+  if(!snap.val()){
+    document.getElementById('s-msg').innerText='0';
+    document.getElementById('a-msg').innerText='0';
+    return;
+  }
+  allMsgs=snap.val();
   const pinned=[];const normal=[];
-  Object.entries(snap.val()).forEach(([id,m])=>m.pinned?pinned.push([id,m]):normal.push([id,m]));
-  [...pinned,...normal.reverse()].forEach(([id,m])=>{
+  Object.entries(snap.val()).forEach(([id,m])=>{
+    m.pinned?pinned.push([id,m]):normal.push([id,m]);
+  });
+  const ordered=[...pinned,...normal.sort((a,b)=>b[1].time-a[1].time)];
+  ordered.forEach(([id,m])=>{
+    const r=m.reactions||{};
     const d=document.createElement('div');
     d.className='msg-card'+(m.pinned?' pinned':'');
-    const r=m.reactions||{};
     d.innerHTML=`
-      ${m.pinned?'<span class="pin-badge">📌 Pinned</span>':''}
+      ${m.pinned?'<span class="pin-badge">📌 Featured</span>':''}
       <p class="msg-text">${m.text}</p>
       <p class="msg-meta">— ${m.name||'Anonymous'} · ${new Date(m.time).toLocaleDateString()}</p>
       <div class="reactions">
-        <button class="react" onclick="react('${id}','dove')">🕊️ ${r.dove||0}</button>
-        <button class="react" onclick="react('${id}','heart')">❤️ ${r.heart||0}</button>
-        <button class="react" onclick="react('${id}','clap')">👏 ${r.clap||0}</button>
-        <button class="react" onclick="react('${id}','earth')">🌍 ${r.earth||0}</button>
-        <button class="react" onclick="react('${id}','star')">✨ ${r.star||0}</button>
+        <button class="react" onclick="addReact('${id}','dove')">🕊️ ${r.dove||0}</button>
+        <button class="react" onclick="addReact('${id}','heart')">❤️ ${r.heart||0}</button>
+        <button class="react" onclick="addReact('${id}','clap')">👏 ${r.clap||0}</button>
+        <button class="react" onclick="addReact('${id}','earth')">🌍 ${r.earth||0}</button>
+        <button class="react" onclick="addReact('${id}','star')">✨ ${r.star||0}</button>
       </div>
       <div class="share-row">
-        <button class="btn-outline" onclick="shareWA('${id}')">WhatsApp</button>
-        <button class="btn-outline" onclick="shareTW('${id}')">Twitter</button>
-        <button class="btn-outline" onclick="copyMsg('${id}')">Copy</button>
+        <button class="btn-ghost" onclick="shareWA('${id}')">WhatsApp</button>
+        <button class="btn-ghost" onclick="shareTW('${id}')">Twitter</button>
+        <button class="btn-ghost" onclick="copyM('${id}')">Copy</button>
       </div>`;
     c.appendChild(d);
   });
-  document.getElementById('s-msg').innerText=Object.keys(snap.val()).length;
-  document.getElementById('a-msg').innerText=Object.keys(snap.val()).length;
+  const count=Object.keys(snap.val()).length;
+  document.getElementById('s-msg').innerText=count;
+  document.getElementById('a-msg').innerText=count;
   showRandom();
 });
 
-window.react=(id,type)=>{
-  const cur=(allMessages[id]?.reactions||{})[type]||0;
+window.addReact=(id,type)=>{
+  const cur=(allMsgs[id]?.reactions||{})[type]||0;
   update(ref(db,`messages/${id}/reactions`),{[type]:cur+1});
 };
-
-window.shareWA=(id)=>window.open(`https://wa.me/?text=${encodeURIComponent(allMessages[id]?.text||'')}+- SnowFox Peace`,'_blank');
-window.shareTW=(id)=>window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(allMessages[id]?.text||'')}+%23SnowFoxPeace`,'_blank');
-window.copyMsg=(id)=>navigator.clipboard.writeText(allMessages[id]?.text||'');
+window.shareWA=(id)=>window.open(`https://wa.me/?text=${encodeURIComponent((allMsgs[id]?.text||'')+' — SnowFox Peace 2026')}`,'_blank');
+window.shareTW=(id)=>window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent((allMsgs[id]?.text||'')+' #SnowFoxPeace #Peace2026')}`,'_blank');
+window.copyM=(id)=>{navigator.clipboard.writeText(allMsgs[id]?.text||'');alert('Copied!')};
 
 /* RANDOM MESSAGE */
 window.showRandom=()=>{
-  const msgs=Object.values(allMessages);
-  if(!msgs.length)return;
-  const m=msgs[Math.floor(Math.random()*msgs.length)];
+  const list=Object.values(allMsgs);
+  if(!list.length)return;
+  const m=list[Math.floor(Math.random()*list.length)];
   document.getElementById('random-msg').innerText=`"${m.text}"`;
 };
 
-/* ===== LETTERS ===== */
-let lettersCount=0;
+/* ===========================
+   LETTERS TO STRANGERS
+   =========================== */
 window.postLetter=()=>{
   const t=document.getElementById('letter-input').value.trim();
   if(!t)return;
@@ -538,18 +516,43 @@ onValue(ref(db,'letters'),snap=>{
   const c=document.getElementById('letters-display');
   c.innerHTML='';
   if(!snap.val())return;
-  lettersCount=Object.keys(snap.val()).length;
-  document.getElementById('s-letters').innerText=lettersCount;
-  document.getElementById('a-letters').innerText=lettersCount;
+  const count=Object.keys(snap.val()).length;
+  document.getElementById('s-letters').innerText=count;
+  document.getElementById('a-letters').innerText=count;
   Object.values(snap.val()).reverse().forEach(m=>{
     const d=document.createElement('div');
     d.className='letter-card';
-    d.innerHTML=`<p>${m.text}</p><small style="color:#555">${new Date(m.time).toLocaleDateString()}</small>`;
+    d.innerHTML=`<p style="line-height:1.6">${m.text}</p><small style="color:#555;margin-top:10px;display:block">${new Date(m.time).toLocaleDateString()}</small>`;
     c.appendChild(d);
   });
 });
 
-/* ===== STAND TOGETHER ===== */
+/* ===========================
+   DAILY PEACE CHALLENGE
+   =========================== */
+const CHALLENGES=[
+  "Compliment someone you disagree with.",
+  "Listen to music from a different culture.",
+  "Write a kind note and leave it somewhere.",
+  "Donate something you no longer need.",
+  "Spend 5 minutes in silent reflection today.",
+  "Thank a teacher or parent who helped you.",
+  "Post a positive and uplifting message online."
+];
+const TODAY=new Date().toISOString().split('T')[0];
+document.getElementById('challenge-txt').innerText=CHALLENGES[new Date().getDay()%CHALLENGES.length];
+onValue(ref(db,`challenges/${TODAY}`),s=>{
+  document.getElementById('challenge-count').innerText=s.val()||0;
+});
+window.completeChallenge=()=>{
+  get(ref(db,`challenges/${TODAY}`)).then(s=>{
+    set(ref(db,`challenges/${TODAY}`),(s.val()||0)+1);
+  });
+};
+
+/* ===========================
+   WE STAND TOGETHER
+   =========================== */
 window.standTogether=()=>{
   get(ref(db,'stand')).then(s=>{
     set(ref(db,'stand'),(s.val()||0)+1);
@@ -562,16 +565,23 @@ onValue(ref(db,'stand'),s=>{
   document.getElementById('a-stand').innerText=v;
 });
 
-/* ===== PLEDGE ===== */
-let pledged=localStorage.getItem('sf_pledged');
-if(pledged)document.getElementById('pledge-btn').innerText='✅ Pledged!';
+/* ===========================
+   PEACE PLEDGE
+   =========================== */
+let pledged=localStorage.getItem('sfp_pledged');
+if(pledged){
+  const btn=document.getElementById('pledge-btn');
+  if(btn){btn.innerText='✅ You Already Pledged!';btn.disabled=true;btn.style.opacity='0.6'}
+}
 window.takePledge=()=>{
   if(pledged)return;
   get(ref(db,'pledges')).then(s=>{
     set(ref(db,'pledges'),(s.val()||0)+1);
-    localStorage.setItem('sf_pledged','1');
+    localStorage.setItem('sfp_pledged','1');
     pledged=true;
-    document.getElementById('pledge-btn').innerText='✅ Pledged!';
+    const btn=document.getElementById('pledge-btn');
+    btn.innerText='✅ You Already Pledged!';
+    btn.disabled=true;btn.style.opacity='0.6';
   });
 };
 onValue(ref(db,'pledges'),s=>{
@@ -581,29 +591,10 @@ onValue(ref(db,'pledges'),s=>{
   document.getElementById('a-pledge').innerText=v;
 });
 
-/* ===== DAILY CHALLENGE ===== */
-const challenges=[
-  "Compliment someone you disagree with.",
-  "Listen to music from another culture.",
-  "Write a kind note and leave it somewhere.",
-  "Donate something you don't need.",
-  "Spend 5 minutes in silent reflection.",
-  "Thank a teacher or parent today.",
-  "Post a positive message on social media."
-];
-const today=new Date().toISOString().split('T')[0];
-document.getElementById('challenge-txt').innerText=challenges[new Date().getDay()%challenges.length];
-onValue(ref(db,`challenges/${today}`),s=>{
-  document.getElementById('challenge-count').innerText=s.val()||0;
-});
-window.completeChallenge=()=>{
-  get(ref(db,`challenges/${today}`)).then(s=>{
-    set(ref(db,`challenges/${today}`),(s.val()||0)+1);
-  });
-};
-
-/* ===== QUOTES ===== */
-const quotes=[
+/* ===========================
+   INSPIRATIONAL QUOTES
+   =========================== */
+const QUOTES=[
   {t:"Peace begins with a smile.",a:"Mother Teresa"},
   {t:"An eye for an eye only ends up making the whole world blind.",a:"Mahatma Gandhi"},
   {t:"Peace cannot be kept by force; it can only be achieved by understanding.",a:"Albert Einstein"},
@@ -615,45 +606,50 @@ const quotes=[
 ];
 let qi=0;
 function renderQuote(){
-  document.getElementById('quote-text').innerText=`"${quotes[qi].t}"`;
-  document.getElementById('quote-author').innerText=`— ${quotes[qi].a}`;
+  document.getElementById('quote-txt').innerText=`"${QUOTES[qi].t}"`;
+  document.getElementById('quote-auth').innerText=`— ${QUOTES[qi].a}`;
 }
 renderQuote();
-window.nextQuote=()=>{qi=(qi+1)%quotes.length;renderQuote()};
-window.prevQuote=()=>{qi=(qi-1+quotes.length)%quotes.length;renderQuote()};
+window.nextQ=()=>{qi=(qi+1)%QUOTES.length;renderQuote()};
+window.prevQ=()=>{qi=(qi-1+QUOTES.length)%QUOTES.length;renderQuote()};
 
-/* ===== QUIZ ===== */
-const quizQ=[
-  {q:"What is the most important step to peace?",o:["Winning wars","Understanding others","Ignoring problems","Building walls"],a:1},
+/* ===========================
+   PEACE QUIZ
+   =========================== */
+const QUIZ=[
+  {q:"What is the most important step toward peace?",o:["Winning wars","Understanding others","Ignoring problems","Building walls"],a:1},
   {q:"Which of these helps build peace?",o:["Spreading rumors","Active listening","Judging others","Staying silent"],a:1},
   {q:"Peace starts where?",o:["In governments","In schools only","Within yourself","In the army"],a:2},
   {q:"What does empathy mean?",o:["Feeling superior","Understanding others' feelings","Being indifferent","Arguing"],a:1},
   {q:"Which leader is known for peaceful resistance?",o:["Napoleon","Gandhi","Caesar","Genghis Khan"],a:1},
-  {q:"What colour is associated with peace?",o:["Red","Black","White","Purple"],a:2},
+  {q:"Which colour is associated with peace?",o:["Red","Black","White","Purple"],a:2},
   {q:"What is a peace treaty?",o:["A war plan","A music album","An agreement to end conflict","A border wall"],a:2},
   {q:"The Nobel Peace Prize is awarded in which city?",o:["Stockholm","Oslo","Geneva","Paris"],a:1}
 ];
 let qIdx=0,qScore=0;
-window.startQuiz=()=>{qIdx=0;qScore=0;renderQ()};
-function renderQ(){
-  if(qIdx>=quizQ.length){
+window.startQuiz=()=>{qIdx=0;qScore=0;renderQQ()};
+function renderQQ(){
+  if(qIdx>=QUIZ.length){
     const titles=["Peace Seed 🌱","Peace Builder 🏗️","Peace Champion 🏆","Peace Ambassador 🌟"];
-    const t=qScore>=7?titles[3]:qScore>=5?titles[2]:qScore>=3?titles[1]:titles[0];
-    document.getElementById('quiz-box').innerHTML=`<h3>Your Score: ${qScore}/${quizQ.length}</h3><p style="color:var(--accent);font-size:1.5rem;margin:20px 0">You are a ${t}</p><button class="btn" onclick="startQuiz()">Try Again</button>`;
+    const title=qScore>=7?titles[3]:qScore>=5?titles[2]:qScore>=3?titles[1]:titles[0];
+    document.getElementById('quiz-box').innerHTML=`
+      <h3 style="margin-bottom:15px">Your Score: <span style="color:var(--accent)">${qScore} / ${QUIZ.length}</span></h3>
+      <p style="font-size:1.6rem;margin:20px 0">You are a <b style="color:gold">${title}</b></p>
+      <p style="color:#888;margin-bottom:25px">Thank you for caring about peace!</p>
+      <button class="btn" onclick="startQuiz()">Try Again 🔄</button>`;
     return;
   }
-  const q=quizQ[qIdx];
+  const q=QUIZ[qIdx];
   document.getElementById('quiz-box').innerHTML=`
-    <p style="color:#888;margin-bottom:10px">Question ${qIdx+1} of ${quizQ.length}</p>
-    <h3 style="margin-bottom:20px">${q.q}</h3>
-    ${q.o.map((o,i)=>`<button class="quiz-opt" onclick="answerQ(${i})">${o}</button>`).join('')}`;
+    <p style="color:#666;margin-bottom:8px;font-size:0.85rem">Question ${qIdx+1} of ${QUIZ.length}</p>
+    <h3 style="margin-bottom:22px;line-height:1.5">${q.q}</h3>
+    ${q.o.map((o,i)=>`<button class="quiz-opt" onclick="answerQQ(${i})">${o}</button>`).join('')}`;
 }
-window.answerQ=(i)=>{
-  if(i===quizQ[qIdx].a)qScore++;
-  qIdx++;renderQ();
-};
+window.answerQQ=(i)=>{if(i===QUIZ[qIdx].a)qScore++;qIdx++;renderQQ()};
 
-/* ===== ADMIN ===== */
+/* ===========================
+   ADMIN DASHBOARD
+   =========================== */
 window.adminLogin=()=>{
   const u=prompt("Username:");
   if(!u)return;
@@ -661,19 +657,21 @@ window.adminLogin=()=>{
   if(u==='snowfox'&&p==='13021979'){
     document.getElementById('admin-modal').style.display='block';
     loadAdmin();
-  } else {alert("❌ Unauthorized Access");}
+  } else {
+    alert("❌ Unauthorized Access");
+  }
 };
 
 function loadAdmin(){
   onValue(ref(db,'messages'),snap=>{
     const list=document.getElementById('admin-list');
     list.innerHTML='';
-    if(!snap.val())return;
+    if(!snap.val()){list.innerHTML='<p style="color:#555">No messages yet.</p>';return}
     Object.entries(snap.val()).forEach(([id,m])=>{
       const r=document.createElement('div');
-      r.className='admin-msg-row';
+      r.className='admin-row';
       r.innerHTML=`
-        <span style="flex:1;color:#ccc">${m.text.substring(0,80)}</span>
+        <span style="flex:1;color:#bbb;font-size:0.9rem">${m.text.substring(0,80)}${m.text.length>80?'...':''}</span>
         <button class="del-btn" onclick="delMsg('${id}')">🗑 Delete</button>
         <button class="pin-btn" onclick="pinMsg('${id}',${!m.pinned})">${m.pinned?'📌 Unpin':'📌 Pin'}</button>`;
       list.appendChild(r);
@@ -681,16 +679,19 @@ function loadAdmin(){
   });
 }
 
-window.delMsg=(id)=>{if(confirm("Delete this message?"))remove(ref(db,'messages/'+id))};
+window.delMsg=(id)=>{if(confirm("Are you sure you want to delete this message?"))remove(ref(db,'messages/'+id))};
 window.pinMsg=(id,v)=>update(ref(db,'messages/'+id),{pinned:v});
 
 window.exportData=async()=>{
   const msgs=(await get(ref(db,'messages'))).val();
   const letters=(await get(ref(db,'letters'))).val();
-  const blob=new Blob([JSON.stringify({messages:msgs,letters},null,2)],{type:'application/json'});
+  const pledges=(await get(ref(db,'pledges'))).val();
+  const stand=(await get(ref(db,'stand'))).val();
+  const data={messages:msgs,letters,pledges,stand,exportedAt:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='snowfox-backup.json';
+  a.download=`snowfox-backup-${TODAY}.json`;
   a.click();
 };
 </script>
