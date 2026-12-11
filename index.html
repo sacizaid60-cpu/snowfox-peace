@@ -1,940 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>🕊️ Peace Wall | SnowFox</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);min-height:100vh;color:white;overflow-x:hidden}
-    #particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
-    .particle{position:absolute;border-radius:50%;background:rgba(255,255,255,0.15);animation:float linear infinite}
-    @keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100px) scale(1);opacity:0}}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnowFox Peace Project 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ffffff;
+            --accent: #00d2ff;
+            --bg: #0a0f18;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #e0e0e0;
+        }
 
-    /* NAV */
-    nav{position:relative;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 50px;background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1)}
-    .logo{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:800;letter-spacing:2px;cursor:pointer}
-    .logo-icon{width:50px;height:50px;background:linear-gradient(135deg,#74ebd5,#9face6);border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(116,235,213,0.4);animation:pulse 2s infinite}
-    @keyframes pulse{0%,100%{box-shadow:0 0 20px rgba(116,235,213,0.4)}50%{box-shadow:0 0 40px rgba(116,235,213,0.8)}}
-    .logo span{color:#74ebd5}
-    .nav-tag{background:rgba(116,235,213,0.2);border:1px solid #74ebd5;padding:6px 18px;border-radius:20px;font-size:0.8rem;color:#74ebd5}
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
 
-    /* HERO */
-    .hero{position:relative;z-index:1;text-align:center;padding:80px 20px 50px}
-    .dove{font-size:5rem;animation:doveFly 3s ease-in-out infinite;display:block;margin-bottom:20px;filter:drop-shadow(0 0 20px rgba(255,255,255,0.5))}
-    @keyframes doveFly{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
-    .hero h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:800;line-height:1.1;margin-bottom:15px}
-    .hero h1 .highlight{background:linear-gradient(135deg,#74ebd5,#9face6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .hero p{font-size:1.2rem;color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto 40px}
+        /* --- INTRO CINEMATIC OVERLAY --- */
+        #intro-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: flex; justify-content: center; align-items: center;
+            z-index: 10000; transition: opacity 1.5s ease;
+        }
+        .intro-text {
+            font-size: 2.2rem; font-weight: 300; color: white; text-align: center;
+            opacity: 0; position: absolute; transform: translateY(20px);
+            transition: all 1s ease; letter-spacing: 2px; width: 80%;
+        }
+        .intro-text.active { opacity: 1; transform: translateY(0); }
+        .intro-logo-box { opacity: 0; transform: scale(0.8); transition: 1.5s ease; text-align: center; }
+        .intro-logo-box.active { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 20px white); }
 
-    /* COUNTERS */
-    .counter-bar{display:flex;justify-content:center;gap:20px;margin-bottom:60px;flex-wrap:wrap}
-    .counter-item{text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:20px 25px;border-radius:20px;backdrop-filter:blur(5px)}
-    .counter-item .num{font-size:2.2rem;font-weight:800;color:#74ebd5}
-    .counter-item .label{font-size:0.8rem;color:rgba(255,255,255,0.6)}
+        /* --- CONTENT WRAPPER --- */
+        #main-content { opacity: 0; transition: opacity 2s ease; }
 
-    /* RANDOM MESSAGE */
-    .random-section{position:relative;z-index:1;max-width:700px;margin:0 auto 40px;padding:0 20px}
-    .random-card{background:linear-gradient(135deg,rgba(116,235,213,0.1),rgba(159,172,230,0.1));border:1px solid rgba(116,235,213,0.3);border-radius:25px;padding:35px;text-align:center;backdrop-filter:blur(15px)}
-    .random-card .random-label{font-size:0.85rem;color:#74ebd5;margin-bottom:15px;letter-spacing:2px;text-transform:uppercase}
-    .random-card .random-text{font-size:1.2rem;font-style:italic;line-height:1.7;margin-bottom:20px;color:rgba(255,255,255,0.9)}
-    .random-card .random-author{font-size:0.9rem;color:rgba(255,255,255,0.5)}
-    .random-btn{background:transparent;border:1px solid #74ebd5;color:#74ebd5;padding:10px 25px;border-radius:50px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:0.9rem;transition:all 0.3s;margin-top:15px}
-    .random-btn:hover{background:#74ebd5;color:#0f2027}
+        /* --- LOGO --- */
+        .logo-svg { width: 50px; height: 50px; fill: white; }
 
-    /* SECTIONS */
-    .section-wrapper{position:relative;z-index:1;max-width:900px;margin:0 auto 50px;padding:0 20px}
-    .section-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:25px;padding:40px;backdrop-filter:blur(15px);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
-    .section-card h2{font-size:1.6rem;margin-bottom:25px;text-align:center}
-    .section-card h2 span{color:#74ebd5}
+        /* --- LAYOUT --- */
+        nav { padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .hero { padding: 100px 5%; text-align: center; background: radial-gradient(circle at center, #1a2533 0%, #0a0f18 100%); }
+        .hero h1 { font-size: 4.5rem; font-weight: 800; margin-bottom: 20px; }
+        
+        .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 40px 5%; }
+        .stat-card { background: var(--card-bg); padding: 30px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--accent); display: block; }
 
-    /* WE STAND TOGETHER */
-    .stand-box{text-align:center}
-    .stand-number{font-size:4rem;font-weight:800;color:#74ebd5;margin-bottom:10px}
-    .stand-text{color:rgba(255,255,255,0.7);margin-bottom:25px;font-size:1.1rem}
-    .stand-btn{background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;border:none;padding:16px 50px;border-radius:50px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all 0.3s;letter-spacing:1px}
-    .stand-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(116,235,213,0.4)}
-    .stand-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+        .wall-section { padding: 60px 5%; }
+        .message-form { max-width: 600px; margin: 0 auto 40px; background: var(--card-bg); padding: 25px; border-radius: 20px; }
+        textarea { width: 100%; height: 100px; background: rgba(0,0,0,0.3); border: 1px solid #444; color: white; padding: 15px; border-radius: 10px; resize: none; margin-bottom: 15px; font-size: 1rem; }
+        
+        .btn { background: var(--accent); color: black; border: none; padding: 12px 30px; border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--accent); }
 
-    /* ONE WORLD GLOBE */
-    .globe-section{position:relative;z-index:1;max-width:900px;margin:0 auto 50px;padding:0 20px}
-    .globe-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:25px;padding:40px;backdrop-filter:blur(15px);text-align:center}
-    .globe-card h2{font-size:1.6rem;margin-bottom:10px}
-    .globe-card h2 span{color:#74ebd5}
-    .globe-card p{color:rgba(255,255,255,0.6);margin-bottom:30px}
-    .globe-container{position:relative;width:280px;height:280px;margin:0 auto}
-    .globe{width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(116,235,213,0.3),rgba(32,58,67,0.9));border:2px solid rgba(116,235,213,0.3);position:relative;animation:globeSpin 20s linear infinite;box-shadow:0 0 60px rgba(116,235,213,0.2),inset 0 0 60px rgba(0,0,0,0.5)}
-    @keyframes globeSpin{0%{box-shadow:0 0 60px rgba(116,235,213,0.2),inset 0 0 60px rgba(0,0,0,0.5)}50%{box-shadow:0 0 80px rgba(116,235,213,0.4),inset 0 0 60px rgba(0,0,0,0.5)}100%{box-shadow:0 0 60px rgba(116,235,213,0.2),inset 0 0 60px rgba(0,0,0,0.5)}}
-    .globe-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#74ebd5;animation:dotPulse 2s ease-in-out infinite;box-shadow:0 0 10px #74ebd5}
-    @keyframes dotPulse{0%,100%{transform:scale(1);opacity:0.8}50%{transform:scale(1.5);opacity:1}}
-    .globe-line{position:absolute;top:50%;left:0;width:100%;height:1px;background:rgba(116,235,213,0.1);border-radius:50%}
+        .messages-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .msg-card { background: var(--card-bg); padding: 25px; border-radius: 15px; border-left: 4px solid var(--accent); position: relative; animation: slideIn 0.5s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
 
-    /* QUOTES */
-    .quote-box{text-align:center}
-    .quote-text{font-size:1.3rem;font-style:italic;line-height:1.8;margin-bottom:20px;color:rgba(255,255,255,0.9);border-left:3px solid #74ebd5;padding-left:20px;text-align:left}
-    .quote-author{color:#74ebd5;font-weight:600;font-size:0.95rem}
-    .quote-nav{display:flex;justify-content:center;gap:15px;margin-top:20px}
-    .quote-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:8px 20px;border-radius:20px;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.3s}
-    .quote-btn:hover{background:rgba(116,235,213,0.2);border-color:#74ebd5}
+        .feature-box { background: rgba(255,255,255,0.03); margin: 40px 5%; padding: 40px; border-radius: 25px; text-align: center; }
+        
+        footer { padding: 60px 5%; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); color: #777; }
+        .admin-btn { color: rgba(255,255,255,0.05); cursor: pointer; font-size: 0.8rem; margin-top: 20px; }
 
-    /* PLEDGE */
-    .pledge-text{font-size:1.1rem;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:25px;font-style:italic;border-left:3px solid #74ebd5;padding-left:20px}
-    .pledge-btn{background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;border:none;padding:16px 50px;border-radius:50px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all 0.3s;display:block;margin:0 auto;letter-spacing:1px}
-    .pledge-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(116,235,213,0.4)}
-    .pledge-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
-    .pledge-count{margin-top:20px;font-size:1.3rem;font-weight:700;color:#74ebd5;text-align:center}
-
-    /* CHALLENGE */
-    .challenge-box{text-align:center}
-    .challenge-day{font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:10px}
-    .challenge-text{font-size:1.4rem;font-weight:700;margin-bottom:25px;line-height:1.5}
-    .challenge-btn{background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;border:none;padding:14px 40px;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.3s}
-    .challenge-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(116,235,213,0.4)}
-    .challenge-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
-    .challenge-count{margin-top:15px;font-size:1.1rem;color:#74ebd5;font-weight:700}
-
-    /* QUIZ */
-    .quiz-question{font-size:1.3rem;font-weight:600;margin-bottom:25px;line-height:1.5;text-align:center}
-    .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}
-    .quiz-opt{background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.15);border-radius:15px;padding:15px;cursor:pointer;transition:all 0.3s;font-size:0.95rem;color:white;font-family:'Poppins',sans-serif}
-    .quiz-opt:hover{border-color:#74ebd5;background:rgba(116,235,213,0.1)}
-    .quiz-opt.correct{border-color:#74ebd5;background:rgba(116,235,213,0.2)}
-    .quiz-opt.wrong{border-color:#ff6b6b;background:rgba(255,107,107,0.2)}
-    .quiz-result{font-size:1.1rem;font-weight:700;margin-top:15px;min-height:30px;text-align:center}
-    .quiz-next{background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;border:none;padding:12px 35px;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.3s;margin:15px auto 0;display:none}
-    .quiz-next:hover{transform:translateY(-3px)}
-    .quiz-score{font-size:1.5rem;font-weight:800;color:#74ebd5;display:none;text-align:center}
-    .quiz-badge{font-size:3rem;display:none;text-align:center}
-
-    /* LETTERS TO STRANGERS */
-    .letter-tabs{display:flex;gap:10px;margin-bottom:25px;justify-content:center}
-    .letter-tab{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;padding:10px 25px;border-radius:50px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:0.9rem;transition:all 0.3s}
-    .letter-tab.active{background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;font-weight:700;border:none}
-    .letter-write{display:block}
-    .letter-read{display:none}
-    .letters-list{display:flex;flex-direction:column;gap:15px;max-height:400px;overflow-y:auto}
-    .letter-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:15px;padding:20px}
-    .letter-card .letter-to{color:#74ebd5;font-size:0.85rem;margin-bottom:8px;font-weight:600}
-    .letter-card .letter-body{font-size:0.95rem;line-height:1.6;color:rgba(255,255,255,0.85)}
-    .letter-card .letter-time{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:10px}
-
-    /* FORM */
-    .input-group{display:flex;flex-direction:column;gap:15px}
-    .input-group input,.input-group textarea,.input-group select{background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.1);border-radius:15px;padding:15px 20px;color:white;font-family:'Poppins',sans-serif;font-size:1rem;transition:all 0.3s;outline:none;resize:none}
-    .input-group select option{background:#203a43;color:white}
-    .input-group input::placeholder,.input-group textarea::placeholder{color:rgba(255,255,255,0.4)}
-    .input-group input:focus,.input-group textarea:focus{border-color:#74ebd5;background:rgba(116,235,213,0.08);box-shadow:0 0 20px rgba(116,235,213,0.2)}
-    .color-picker-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-    .color-picker-row span{font-size:0.9rem;color:rgba(255,255,255,0.6)}
-    .color-btn{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform 0.2s}
-    .color-btn:hover,.color-btn.active{transform:scale(1.3);border-color:white}
-    .submit-btn{background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;border:none;padding:16px 40px;border-radius:50px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all 0.3s;width:100%;letter-spacing:1px}
-    .submit-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(116,235,213,0.4)}
-    .submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
-
-    /* PEACE WALL */
-    .wall-section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 20px 60px}
-    .wall-title{text-align:center;font-size:2rem;font-weight:700;margin-bottom:40px}
-    .wall-title span{color:#74ebd5}
-    .messages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-    .msg-card{border-radius:20px;padding:25px;position:relative;overflow:hidden;animation:cardIn 0.5s ease forwards;transform:scale(0.8);opacity:0;border:1px solid rgba(255,255,255,0.15);backdrop-filter:blur(10px)}
-    .msg-card.pinned{border-color:#74ebd5;box-shadow:0 0 20px rgba(116,235,213,0.3)}
-    .pinned-badge{background:#74ebd5;color:#0f2027;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px}
-    @keyframes cardIn{to{transform:scale(1);opacity:1}}
-    .msg-card::before{content:'"';position:absolute;top:-10px;left:15px;font-size:5rem;opacity:0.15;font-family:Georgia,serif;line-height:1}
-    .msg-card .msg-text{font-size:1rem;line-height:1.6;margin-bottom:15px;position:relative;z-index:1}
-    .msg-card .msg-name{font-weight:600;font-size:0.95rem}
-    .msg-card .msg-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.15);padding-top:12px;flex-wrap:wrap;gap:8px}
-    .reactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-    .react-btn{background:rgba(255,255,255,0.1);border:none;color:white;padding:4px 10px;border-radius:20px;cursor:pointer;font-size:0.85rem;transition:all 0.2s}
-    .react-btn:hover{background:rgba(255,255,255,0.25);transform:scale(1.15)}
-    .react-btn.active{background:rgba(116,235,213,0.3);border:1px solid #74ebd5}
-    .share-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-    .share-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;padding:5px 12px;border-radius:20px;cursor:pointer;font-size:0.8rem;transition:all 0.2s;font-family:'Poppins',sans-serif}
-    .share-btn:hover{background:rgba(116,235,213,0.2);border-color:#74ebd5}
-
-    /* CLOSING MESSAGE */
-    .closing{position:relative;z-index:1;text-align:center;padding:60px 20px;max-width:700px;margin:0 auto}
-    .closing-text{font-size:1.5rem;font-style:italic;color:rgba(255,255,255,0.8);line-height:1.8}
-    .closing-text span{color:#74ebd5;font-weight:700}
-
-    /* TOAST */
-    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;padding:15px 30px;border-radius:50px;font-weight:700;font-size:1rem;z-index:1000;transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 10px 30px rgba(116,235,213,0.4)}
-    .toast.show{transform:translateX(-50%) translateY(0)}
-    .loading{text-align:center;padding:40px;color:rgba(255,255,255,0.5);grid-column:1/-1;font-size:1.2rem}
-    .empty-state{text-align:center;padding:60px 20px;color:rgba(255,255,255,0.4);grid-column:1/-1}
-    .empty-state .icon{font-size:4rem;display:block;margin-bottom:15px}
-
-    /* ADMIN MODAL */
-    .admin-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;display:none;justify-content:center;align-items:center}
-    .admin-overlay.show{display:flex}
-    .admin-box{background:linear-gradient(135deg,#0f2027,#203a43);border:1px solid rgba(116,235,213,0.3);border-radius:25px;padding:40px;width:90%;max-width:500px}
-    .admin-box h2{text-align:center;margin-bottom:25px;color:#74ebd5}
-    .admin-input{background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.1);border-radius:15px;padding:15px 20px;color:white;font-family:'Poppins',sans-serif;font-size:1rem;outline:none;width:100%;margin-bottom:15px}
-    .admin-input:focus{border-color:#74ebd5}
-    .admin-login-btn{background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;border:none;padding:14px 40px;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;margin-bottom:10px}
-    .admin-close-btn{background:transparent;border:1px solid rgba(255,255,255,0.2);color:white;padding:10px 40px;border-radius:50px;font-size:0.9rem;cursor:pointer;width:100%;font-family:'Poppins',sans-serif}
-
-    /* ADMIN DASHBOARD */
-    .admin-dashboard{position:fixed;top:0;left:0;width:100%;height:100%;background:#0f2027;z-index:9998;display:none;overflow-y:auto}
-    .admin-dashboard.show{display:block}
-    .admin-header{background:rgba(255,255,255,0.05);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1)}
-    .admin-header h1{color:#74ebd5;font-size:1.5rem}
-    .admin-logout{background:transparent;border:1px solid #ff6b6b;color:#ff6b6b;padding:8px 20px;border-radius:20px;cursor:pointer;font-family:'Poppins',sans-serif}
-    .admin-content{padding:30px 40px}
-    .admin-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;margin-bottom:40px}
-    .admin-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:15px;padding:20px;text-align:center}
-    .admin-stat .num{font-size:2rem;font-weight:800;color:#74ebd5}
-    .admin-stat .lbl{font-size:0.85rem;color:rgba(255,255,255,0.6)}
-    .admin-msgs{display:flex;flex-direction:column;gap:15px}
-    .admin-msg-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:15px;padding:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap}
-    .admin-msg-card .msg-info{flex:1}
-    .admin-msg-card .msg-info strong{color:#74ebd5}
-    .admin-msg-card .msg-info p{margin-top:5px;font-size:0.9rem;color:rgba(255,255,255,0.7)}
-    .admin-actions{display:flex;gap:8px;flex-wrap:wrap}
-    .admin-del-btn{background:rgba(255,107,107,0.2);border:1px solid #ff6b6b;color:#ff6b6b;padding:6px 15px;border-radius:20px;cursor:pointer;font-size:0.8rem;font-family:'Poppins',sans-serif}
-    .admin-pin-btn{background:rgba(116,235,213,0.2);border:1px solid #74ebd5;color:#74ebd5;padding:6px 15px;border-radius:20px;cursor:pointer;font-size:0.8rem;font-family:'Poppins',sans-serif}
-    .admin-section-title{font-size:1.3rem;font-weight:700;color:#74ebd5;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1)}
-    .export-btn{background:linear-gradient(135deg,#74ebd5,#9face6);color:#0f2027;border:none;padding:12px 30px;border-radius:50px;font-size:0.95rem;font-weight:700;cursor:pointer;margin-bottom:30px}
-
-    /* FOOTER */
-    footer{position:relative;z-index:1;text-align:center;padding:30px;background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);font-size:0.85rem}
-    footer span{color:#74ebd5;font-weight:600}
-    .admin-link{background:none;border:none;color:rgba(255,255,255,0.1);font-size:0.7rem;cursor:pointer;font-family:'Poppins',sans-serif;margin-top:5px;display:block}
-    .admin-link:hover{color:rgba(255,255,255,0.3)}
-
-    @media(max-width:600px){
-      nav{padding:15px 20px}
-      .section-card{padding:25px 20px}
-      .quiz-options{grid-template-columns:1fr}
-      .admin-content{padding:20px}
-      .admin-header{padding:15px 20px}
-    }
-  </style>
+        /* --- ADMIN MODAL --- */
+        #admin-panel { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index: 20000; padding: 40px; overflow-y: auto; }
+    </style>
 </head>
 <body>
 
-<div id="particles"></div>
-
-<!-- NAV -->
-<nav>
-  <div class="logo" id="logoClick">
-    <div class="logo-icon">
-      <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
-        <ellipse cx="50" cy="62" rx="28" ry="22" fill="white"/>
-        <ellipse cx="50" cy="38" rx="20" ry="18" fill="white"/>
-        <polygon points="32,26 22,6 42,22" fill="white"/>
-        <polygon points="34,24 26,10 40,22" fill="#9face6"/>
-        <polygon points="68,26 78,6 58,22" fill="white"/>
-        <polygon points="66,24 74,10 60,22" fill="#9face6"/>
-        <ellipse cx="43" cy="36" rx="4" ry="4.5" fill="#203a43"/>
-        <ellipse cx="57" cy="36" rx="4" ry="4.5" fill="#203a43"/>
-        <circle cx="45" cy="34" r="1.5" fill="white"/>
-        <circle cx="59" cy="34" r="1.5" fill="white"/>
-        <ellipse cx="50" cy="45" rx="3.5" ry="2.5" fill="#9face6"/>
-        <ellipse cx="76" cy="68" rx="14" ry="9" fill="white" transform="rotate(-30 76 68)"/>
-        <ellipse cx="80" cy="65" rx="6" ry="4" fill="#74ebd5" transform="rotate(-30 80 65)"/>
-      </svg>
-    </div>
-    SNOW<span>FOX</span>
-  </div>
-  <div class="nav-tag">🕊️ Peace Project</div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <span class="dove">🕊️</span>
-  <h1>Spread the <span class="highlight">Peace</span><br/>One Message at a Time</h1>
-  <p>Leave your peace message for the world to see.<br/>Together, we can make a difference — one word at a time.</p>
-  <div class="counter-bar">
-    <div class="counter-item">
-      <div class="num" id="msgCount">0</div>
-      <div class="label">✉️ Messages</div>
-    </div>
-    <div class="counter-item">
-      <div class="num" id="reactionCount">0</div>
-      <div class="label">❤️ Reactions</div>
-    </div>
-    <div class="counter-item">
-      <div class="num" id="pledgeCount">0</div>
-      <div class="label">✊ Pledges</div>
-    </div>
-    <div class="counter-item">
-      <div class="num" id="standCount">0</div>
-      <div class="label">🌍 Standing Together</div>
-    </div>
-  </div>
-</section>
-
-<!-- RANDOM MESSAGE -->
-<div class="random-section">
-  <div class="random-card">
-    <div class="random-label">✨ Message From a Fellow Human</div>
-    <div class="random-text" id="randomText">Loading a peace message for you...</div>
-    <div class="random-author" id="randomAuthor"></div>
-    <button class="random-btn" onclick="showRandom()">🔄 Show Another Message</button>
-  </div>
-</div>
-
-<!-- WE STAND TOGETHER -->
-<div class="section-wrapper">
-  <div class="section-card">
-    <h2>🌍 <span>We Stand Together</span></h2>
-    <div class="stand-box">
-      <div class="stand-number" id="standCounter">0</div>
-      <div class="stand-text">people are standing together for peace right now</div>
-      <button class="stand-btn" id="standBtn" onclick="standTogether()">🕊️ I Stand for Peace!</button>
-    </div>
-  </div>
-</div>
-
-<!-- ONE WORLD GLOBE -->
-<div class="globe-section">
-  <div class="globe-card">
-    <h2>🌐 <span>One World</span></h2>
-    <p>Every message adds a light to our world</p>
-    <div class="globe-container">
-      <div class="globe" id="globe">
-        <div class="globe-line" style="top:30%;transform:rotate(0deg)"></div>
-        <div class="globe-line" style="top:50%;transform:rotate(0deg)"></div>
-        <div class="globe-line" style="top:70%;transform:rotate(0deg)"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- INSPIRATIONAL QUOTES -->
-<div class="section-wrapper">
-  <div class="section-card">
-    <h2>💫 <span>Words of Peace</span></h2>
-    <div class="quote-box">
-      <div class="quote-text" id="quoteText"></div>
-      <div class="quote-author" id="quoteAuthor"></div>
-      <div class="quote-nav">
-        <button class="quote-btn" onclick="prevQuote()">⬅️ Previous</button>
-        <button class="quote-btn" onclick="nextQuote()">Next ➡️</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- PEACE PLEDGE -->
-<div class="section-wrapper">
-  <div class="section-card">
-    <h2>✊ Take the <span>Peace Pledge</span></h2>
-    <p class="pledge-text">
-      "I pledge to choose kindness over anger,<br/>
-      understanding over judgment,<br/>
-      and peace over conflict.<br/>
-      I will be a voice for harmony in my world."
-    </p>
-    <button class="pledge-btn" id="pledgeBtn" onclick="takePledge()">✊ I Take This Pledge!</button>
-    <div class="pledge-count" id="pledgeCounter">🕊️ 0 people have pledged for peace</div>
-  </div>
-</div>
-
-<!-- DAILY CHALLENGE -->
-<div class="section-wrapper">
-  <div class="section-card">
-    <h2>🎯 Daily <span>Peace Challenge</span></h2>
-    <div class="challenge-box">
-      <div class="challenge-day" id="challengeDay">Today's Challenge</div>
-      <div class="challenge-text" id="challengeText">Loading...</div>
-      <button class="challenge-btn" id="challengeBtn" onclick="completeChallenge()">✅ I Did It!</button>
-      <div class="challenge-count" id="challengeCounter">👥 0 people completed this challenge today</div>
-    </div>
-  </div>
-</div>
-
-<!-- QUIZ -->
-<div class="section-wrapper">
-  <div class="section-card">
-    <h2>🧠 <span>Peace Quiz</span></h2>
-    <div>
-      <div class="quiz-badge" id="quizBadge">🏆</div>
-      <div class="quiz-score" id="quizScore"></div>
-      <div class="quiz-question" id="quizQuestion"></div>
-      <div class="quiz-options" id="quizOptions"></div>
-      <div class="quiz-result" id="quizResult"></div>
-      <div style="text-align:center"><button class="quiz-next" id="quizNext" onclick="nextQuestion()">Next Question ➡️</button></div>
-    </div>
-  </div>
-</div>
-
-<!-- LETTERS TO STRANGERS -->
-<div class="section-wrapper">
-  <div class="section-card">
-    <h2>💌 <span>Letters to Strangers</span></h2>
-    <div class="letter-tabs">
-      <button class="letter-tab active" onclick="showLetterTab('write',this)">✍️ Write a Letter</button>
-      <button class="letter-tab" onclick="showLetterTab('read',this)">📖 Read Letters</button>
-    </div>
-    <div class="letter-write" id="letterWrite">
-      <div class="input-group">
-        <input type="text" id="letterTo" placeholder="💌 Dear... (e.g. Dear Stranger, Dear Someone)" maxlength="50"/>
-        <textarea id="letterBody" placeholder="Write your supportive message to someone you've never met..." rows="5" maxlength="400"></textarea>
-        <button class="submit-btn" id="letterBtn" onclick="sendLetter()">💌 Send Your Letter</button>
-      </div>
-    </div>
-    <div class="letter-read" id="letterRead">
-      <div class="letters-list" id="lettersList">
-        <div class="loading">⏳ Loading letters...</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ADD MESSAGE -->
-<div class="section-wrapper">
-  <div class="section-card">
-    <h2>✍️ Add Your <span>Peace Message</span></h2>
-    <div class="input-group">
-      <input type="text" id="nameInput" placeholder="✨ Your name..." maxlength="30"/>
-      <input type="text" id="countryInput" placeholder="🌍 Your country..." maxlength="30"/>
-      <textarea id="messageInput" placeholder="💬 Write your peace message here..." rows="4" maxlength="200"></textarea>
-      <div class="color-picker-row">
-        <span>🎨 Card color:</span>
-        <div class="color-btn active" style="background:linear-gradient(135deg,#1a4a6b,#2d6a9f)" data-color="linear-gradient(135deg,rgba(26,74,107,0.7),rgba(45,106,159,0.7))" onclick="selectColor(this)"></div>
-        <div class="color-btn" style="background:linear-gradient(135deg,#4a1a6b,#9f2d6a)" data-color="linear-gradient(135deg,rgba(74,26,107,0.7),rgba(159,45,106,0.7))" onclick="selectColor(this)"></div>
-        <div class="color-btn" style="background:linear-gradient(135deg,#1a6b4a,#2d9f6a)" data-color="linear-gradient(135deg,rgba(26,107,74,0.7),rgba(45,159,106,0.7))" onclick="selectColor(this)"></div>
-        <div class="color-btn" style="background:linear-gradient(135deg,#6b4a1a,#9f8b2d)" data-color="linear-gradient(135deg,rgba(107,74,26,0.7),rgba(159,139,45,0.7))" onclick="selectColor(this)"></div>
-        <div class="color-btn" style="background:linear-gradient(135deg,#6b1a1a,#9f4a2d)" data-color="linear-gradient(135deg,rgba(107,26,26,0.7),rgba(159,74,45,0.7))" onclick="selectColor(this)"></div>
-      </div>
-      <button class="submit-btn" id="submitBtn" onclick="addMessage()">🕊️ Send My Peace Message</button>
-    </div>
-  </div>
-</div>
-
-<!-- PEACE WALL -->
-<section class="wall-section">
-  <h2 class="wall-title">🌍 The <span>Peace Wall</span></h2>
-  <div class="messages-grid" id="messagesGrid">
-    <div class="loading">⏳ Loading messages...</div>
-  </div>
-</section>
-
-<!-- CLOSING MESSAGE -->
-<div class="closing">
-  <div class="closing-text">
-    "You came here as a <span>stranger</span>.<br/>
-    You leave here as part of<br/>
-    <span>something bigger.</span>"
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  Built with ❤️ by <span>SnowFox</span> &nbsp;|&nbsp; 🕊️ Peace Project — 2nd Year Secondary &nbsp;|&nbsp; 2026
-  <br/>
-  <button class="admin-link" onclick="openAdminLogin()">⚙</button>
-</footer>
-
-<!-- TOAST -->
-<div class="toast" id="toast">✅ Done!</div>
-
-<!-- ADMIN LOGIN MODAL -->
-<div class="admin-overlay" id="adminOverlay">
-  <div class="admin-box">
-    <h2>🔐 Admin Login</h2>
-    <input class="admin-input" type="text" id="adminUser" placeholder="Username"/>
-    <input class="admin-input" type="password" id="adminPass" placeholder="Password"/>
-    <button class="admin-login-btn" onclick="adminLogin()">Login</button>
-    <button class="admin-close-btn" onclick="closeAdminLogin()">Cancel</button>
-  </div>
-</div>
-
-<!-- ADMIN DASHBOARD -->
-<div class="admin-dashboard" id="adminDashboard">
-  <div class="admin-header">
-    <h1>🦊 SnowFox Admin Dashboard</h1>
-    <button class="admin-logout" onclick="adminLogout()">🚪 Logout</button>
-  </div>
-  <div class="admin-content">
-    <div class="admin-stats">
-      <div class="admin-stat"><div class="num" id="adminMsgCount">0</div><div class="lbl">Total Messages</div></div>
-      <div class="admin-stat"><div class="num" id="adminPledgeCount">0</div><div class="lbl">Pledges</div></div>
-      <div class="admin-stat"><div class="num" id="adminStandCount">0</div><div class="lbl">Standing Together</div></div>
-      <div class="admin-stat"><div class="num" id="adminLetterCount">0</div><div class="lbl">Letters</div></div>
-    </div>
-    <button class="export-btn" onclick="exportData()">💾 Export All Messages</button>
-    <div class="admin-section-title">📋 All Messages</div>
-    <div class="admin-msgs" id="adminMsgs">
-      <div class="loading">⏳ Loading...</div>
-    </div>
-  </div>
-</div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getDatabase, ref, push, onValue, runTransaction, remove, update, get }
-    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-
-  const firebaseConfig = {
-    apiKey:            "AIzaSyDZVq6MBCltPzsAmGYvecSWCHRz2ncJlAw",
-    authDomain:        "snowfox-peace.firebaseapp.com",
-    databaseURL:       "https://snowfox-peace-default-rtdb.firebaseio.com",
-    projectId:         "snowfox-peace",
-    storageBucket:     "snowfox-peace.firebasestorage.app",
-    messagingSenderId: "85958101980",
-    appId:             "1:85958101980:web:0a19083d2d00e6b3fe9d19",
-    measurementId:     "G-0FRD66VBN3"
-  };
-
-  const app      = initializeApp(firebaseConfig);
-  const db       = getDatabase(app);
-  const msgsRef  = ref(db, 'messages');
-  const lettersRef = ref(db, 'letters');
-  const pledgeRef  = ref(db, 'pledges');
-  const standRef   = ref(db, 'stand');
-
-  // ===== PARTICLES =====
-  const container = document.getElementById('particles');
-  for(let i = 0; i < 40; i++){
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
-    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
-    p.style.animationDelay    = (Math.random() * 15) + 's';
-    container.appendChild(p);
-  }
-
-  // ===== BAD WORDS FILTER =====
-  const badWords = ['stupid','idiot','hate','kill','ugly','dumb','damn','hell','loser','moron','die','murder','terror','violence','bomb','gun','drugs'];
-  function containsBadWord(text){
-    const lower = text.toLowerCase();
-    return badWords.some(w => lower.includes(w));
-  }
-
-  // ===== COLOR PICKER =====
-  let selectedColor = "linear-gradient(135deg,rgba(26,74,107,0.7),rgba(45,106,159,0.7))";
-  window.selectColor = function(btn){
-    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    selectedColor = btn.dataset.color;
-  }
-
-  // ===== ALL MESSAGES (for random) =====
-  let allMessages = [];
-
-  // ===== REALTIME MESSAGES =====
-  onValue(msgsRef, (snapshot) => {
-    const grid = document.getElementById('messagesGrid');
-    grid.innerHTML = '';
-    const data = snapshot.val();
-    allMessages = [];
-
-    if(!data){
-      grid.innerHTML = `<div class="empty-state"><span class="icon">🕊️</span>Be the first to leave a peace message!</div>`;
-      document.getElementById('msgCount').textContent     = 0;
-      document.getElementById('reactionCount').textContent = 0;
-      document.getElementById('adminMsgCount').textContent = 0;
-      renderAdminMsgs({});
-      return;
-    }
-
-    const entries = Object.entries(data);
-    // Pinned first
-    const pinned   = entries.filter(([,m]) => m.pinned);
-    const unpinned = entries.filter(([,m]) => !m.pinned).reverse();
-    const msgs     = [...pinned, ...unpinned];
-
-    let totalReactions = 0;
-    msgs.forEach(([key, m]) => {
-      allMessages.push(m);
-      const reactions = m.reactions || {};
-      totalReactions += Object.values(reactions).reduce((s, v) => s + v, 0);
-
-      const card = document.createElement('div');
-      card.className = 'msg-card' + (m.pinned ? ' pinned' : '');
-      card.style.background = m.color;
-
-      const reactionEmojis = ['🕊️','❤️','👏','🌍','✨'];
-      const reactBtns = reactionEmojis.map(e => {
-        const count    = reactions[e] || 0;
-        const likedKey = `reacted_${key}_${e}`;
-        const isActive = localStorage.getItem(likedKey) ? 'active' : '';
-        return `<button class="react-btn ${isActive}" onclick="addReaction('${key}','${e}',this)">${e} ${count}</button>`;
-      }).join('');
-
-      const shareText = encodeURIComponent(`"${m.text}" — ${m.name} 🕊️ Peace Wall`);
-      const shareUrl  = encodeURIComponent(window.location.href);
-
-      card.innerHTML = `
-        ${m.pinned ? '<span class="pinned-badge">📌 Featured</span>' : ''}
-        <div class="msg-name">✨ ${esc(m.name)}
-          <span style="opacity:0.6;font-size:0.8rem;">— ${esc(m.country)}</span>
-        </div><br/>
-        <div class="msg-text">${esc(m.text)}</div>
-        <div class="reactions">${reactBtns}</div>
-        <div class="msg-footer">
-          <span style="font-size:0.8rem;opacity:0.6">🕐 ${esc(m.time)}</span>
+    <!-- VIDEO-LIKE INTRO -->
+    <div id="intro-overlay">
+        <div class="intro-text" id="t1">Peace is not just a word...</div>
+        <div class="intro-text" id="t2">It is a journey we take together.</div>
+        <div class="intro-text" id="t3">Get ready for something unprecedented.</div>
+        <div class="intro-logo-box" id="l-box">
+            <svg class="logo-svg" viewBox="0 0 24 24"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/></svg>
+            <h1 style="color:white; margin-top:15px; letter-spacing:4px;">SNOWFOX</h1>
         </div>
-        <div class="share-row">
-          <button class="share-btn" onclick="shareWA('${shareText}')">📱 WhatsApp</button>
-          <button class="share-btn" onclick="shareTwitter('${shareText}','${shareUrl}')">🐦 Twitter</button>
-          <button class="share-btn" onclick="copyMsg(\`${esc(m.text)}\`)">📋 Copy</button>
-        </div>`;
-      grid.appendChild(card);
-    });
+    </div>
 
-    document.getElementById('msgCount').textContent      = msgs.length;
-    document.getElementById('reactionCount').textContent = totalReactions;
-    document.getElementById('adminMsgCount').textContent = msgs.length;
-    addGlobeDots(msgs.length);
-    renderAdminMsgs(data);
-    if(allMessages.length > 0) showRandom();
-  });
+    <!-- MAIN SITE -->
+    <div id="main-content">
+        <nav>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <svg class="logo-svg" viewBox="0 0 24 24"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/></svg>
+                <span style="font-weight:800; font-size:1.4rem;">SNOWFOX</span>
+            </div>
+            <div style="font-weight:300; color:#888;">English Project 2026</div>
+        </nav>
 
-  // ===== RANDOM MESSAGE =====
-  window.showRandom = function(){
-    if(allMessages.length === 0) return;
-    const m = allMessages[Math.floor(Math.random() * allMessages.length)];
-    document.getElementById('randomText').textContent   = `"${m.text}"`;
-    document.getElementById('randomAuthor').textContent = `— ${m.name}, ${m.country}`;
-  }
+        <header class="hero">
+            <h1>One World, One Heart.</h1>
+            <p style="max-width:700px; margin:0 auto 30px; color:#aaa; font-size:1.2rem;">
+                A digital sanctuary for global peace. Join thousands of voices standing together for a better future.
+            </p>
+            <button class="btn" onclick="document.getElementById('wall').scrollIntoView({behavior:'smooth'})">Join the Movement</button>
+        </header>
 
-  // ===== GLOBE DOTS =====
-  function addGlobeDots(count){
-    const globe = document.getElementById('globe');
-    const dots  = globe.querySelectorAll('.globe-dot');
-    dots.forEach(d => d.remove());
-    const dotCount = Math.min(count, 25);
-    for(let i = 0; i < dotCount; i++){
-      const dot = document.createElement('div');
-      dot.className = 'globe-dot';
-      dot.style.left   = (Math.random() * 85 + 5) + '%';
-      dot.style.top    = (Math.random() * 85 + 5) + '%';
-      dot.style.animationDelay = (Math.random() * 2) + 's';
-      globe.appendChild(dot);
-    }
-  }
-
-  // ===== ADD REACTION =====
-  window.addReaction = function(key, emoji, btn){
-    const likedKey = `reacted_${key}_${emoji}`;
-    if(localStorage.getItem(likedKey)){
-      showToast('💛 You already reacted with ' + emoji, true);
-      return;
-    }
-    runTransaction(ref(db, `messages/${key}/reactions/${emoji}`), (val) => (val || 0) + 1);
-    localStorage.setItem(likedKey, '1');
-    btn.classList.add('active');
-    showToast(emoji + ' Reaction added!');
-  }
-
-  // ===== SHARE =====
-  window.shareWA      = (t) => window.open(`https://wa.me/?text=${t}`, '_blank');
-  window.shareTwitter = (t, u) => window.open(`https://twitter.com/intent/tweet?text=${t}&url=${u}`, '_blank');
-  window.copyMsg      = (t) => { navigator.clipboard.writeText(t); showToast('📋 Message copied!'); }
-
-  // ===== PLEDGE =====
-  onValue(pledgeRef, (snap) => {
-    const count = snap.val() || 0;
-    document.getElementById('pledgeCounter').textContent = `🕊️ ${count} people have pledged for peace`;
-    document.getElementById('pledgeCount').textContent   = count;
-    document.getElementById('adminPledgeCount').textContent = count;
-  });
-
-  window.takePledge = function(){
-    if(localStorage.getItem('pledged')){ showToast('💛 You already took the pledge!', true); return; }
-    runTransaction(pledgeRef, (val) => (val || 0) + 1);
-    localStorage.setItem('pledged', '1');
-    const btn = document.getElementById('pledgeBtn');
-    btn.disabled = true; btn.textContent = '✅ Pledged! Thank You!';
-    showToast('✊ Thank you for pledging for peace!');
-  }
-  if(localStorage.getItem('pledged')){
-    const btn = document.getElementById('pledgeBtn');
-    btn.disabled = true; btn.textContent = '✅ Pledged! Thank You!';
-  }
-
-  // ===== WE STAND TOGETHER =====
-  onValue(standRef, (snap) => {
-    const count = snap.val() || 0;
-    document.getElementById('standCounter').textContent = count;
-    document.getElementById('standCount').textContent   = count;
-    document.getElementById('adminStandCount').textContent = count;
-  });
-
-  window.standTogether = function(){
-    if(localStorage.getItem('stood')){ showToast('💛 You are already standing for peace!', true); return; }
-    runTransaction(standRef, (val) => (val || 0) + 1);
-    localStorage.setItem('stood', '1');
-    const btn = document.getElementById('standBtn');
-    btn.disabled = true; btn.textContent = '✅ Standing Together!';
-    showToast('🌍 You are now standing for peace!');
-  }
-  if(localStorage.getItem('stood')){
-    const btn = document.getElementById('standBtn');
-    btn.disabled = true; btn.textContent = '✅ Standing Together!';
-  }
-
-  // ===== QUOTES =====
-  const quotes = [
-    { text:"Peace is not absence of conflict, it is the ability to handle conflict by peaceful means.", author:"— Ronald Reagan" },
-    { text:"An eye for an eye only ends up making the whole world blind.", author:"— Mahatma Gandhi" },
-    { text:"Peace begins with a smile.", author:"— Mother Teresa" },
-    { text:"If you want peace, you don't talk to your friends. You talk to your enemies.", author:"— Desmond Tutu" },
-    { text:"We make war that we may live in peace.", author:"— Aristotle" },
-    { text:"You cannot find peace by avoiding life.", author:"— Virginia Woolf" },
-    { text:"World peace must develop from inner peace.", author:"— Dalai Lama" },
-    { text:"Peace is a journey of a thousand miles and it must be taken one step at a time.", author:"— Lyndon B. Johnson" }
-  ];
-  let currentQuote = 0;
-  function showQuote(){
-    document.getElementById('quoteText').textContent   = `"${quotes[currentQuote].text}"`;
-    document.getElementById('quoteAuthor').textContent = quotes[currentQuote].author;
-  }
-  window.nextQuote = function(){ currentQuote = (currentQuote + 1) % quotes.length; showQuote(); }
-  window.prevQuote = function(){ currentQuote = (currentQuote - 1 + quotes.length) % quotes.length; showQuote(); }
-  showQuote();
-
-  // ===== DAILY CHALLENGE =====
-  const challenges = [
-    "😊 Compliment 3 people today!",
-    "🤝 Help someone without being asked!",
-    "💬 Listen to someone without interrupting!",
-    "📝 Write a kind note to a friend!",
-    "🌍 Learn one fact about another culture!",
-    "🤗 Forgive someone who hurt you!",
-    "🕊️ Spread a positive message today!",
-    "🌱 Do one act of kindness for a stranger!"
-  ];
-  const today      = new Date();
-  const dayIndex   = today.getDay();
-  const todayKey   = today.toISOString().split('T')[0];
-  document.getElementById('challengeText').textContent = challenges[dayIndex];
-  document.getElementById('challengeDay').textContent  =
-    '📅 ' + today.toLocaleDateString('en-GB', { weekday:'long', day:'2-digit', month:'long' });
-
-  const challengeRef = ref(db, 'challenges/' + todayKey);
-  onValue(challengeRef, (snap) => {
-    document.getElementById('challengeCounter').textContent =
-      `👥 ${snap.val() || 0} people completed this challenge today`;
-  });
-
-  window.completeChallenge = function(){
-    if(localStorage.getItem('challenge_' + todayKey)){ showToast('💛 Already completed today!', true); return; }
-    runTransaction(challengeRef, (val) => (val || 0) + 1);
-    localStorage.setItem('challenge_' + todayKey, '1');
-    const btn = document.getElementById('challengeBtn');
-    btn.disabled = true; btn.textContent = '✅ Challenge Completed!';
-    showToast('🎯 Amazing! Peace challenge completed!');
-  }
-  if(localStorage.getItem('challenge_' + todayKey)){
-    const btn = document.getElementById('challengeBtn');
-    btn.disabled = true; btn.textContent = '✅ Challenge Completed!';
-  }
-
-  // ===== QUIZ =====
-  const quizData = [
-    { q:"What does the white dove symbolize?", opts:["War","Peace","Freedom","Love"], correct:1 },
-    { q:"Which organization awards the Nobel Peace Prize?", opts:["The UN","The EU","Norwegian Committee","UNESCO"], correct:2 },
-    { q:"What does 'Peace' mean in Arabic?", opts:["Salam","Shalom","Pax","Paix"], correct:0 },
-    { q:"The olive branch is a symbol of?", opts:["Victory","Courage","Peace","Strength"], correct:2 },
-    { q:"In which city is the United Nations headquartered?", opts:["Paris","London","New York","Geneva"], correct:2 },
-    { q:"What color is most associated with peace?", opts:["Red","Blue","White","Green"], correct:2 },
-    { q:"Who was Martin Luther King Jr.?", opts:["A president","A peace activist","A scientist","A soldier"], correct:1 },
-    { q:"What does the rainbow symbolize in many cultures?", opts:["Storm","Hope & Peace","Danger","Power"], correct:1 }
-  ];
-  let currentQ = 0, score = 0, answered = false;
-
-  function loadQuestion(){
-    if(currentQ >= quizData.length){ endQuiz(); return; }
-    answered = false;
-    const q = quizData[currentQ];
-    document.getElementById('quizQuestion').textContent = `Q${currentQ + 1}: ${q.q}`;
-    document.getElementById('quizResult').textContent   = '';
-    document.getElementById('quizNext').style.display   = 'none';
-    const opts = document.getElementById('quizOptions');
-    opts.innerHTML = '';
-    q.opts.forEach((opt, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'quiz-opt'; btn.textContent = opt;
-      btn.onclick   = () => answerQuiz(i, btn);
-      opts.appendChild(btn);
-    });
-  }
-
-  window.answerQuiz = function(i, btn){
-    if(answered) return;
-    answered = true;
-    const correct = quizData[currentQ].correct;
-    document.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
-    if(i === correct){
-      score++;
-      document.getElementById('quizResult').textContent = '✅ Correct! Well done!';
-      document.getElementById('quizResult').style.color = '#74ebd5';
-    } else {
-      btn.classList.add('wrong');
-      document.getElementById('quizResult').textContent = '❌ The correct answer is highlighted.';
-      document.getElementById('quizResult').style.color = '#ff6b6b';
-    }
-    document.getElementById('quizNext').style.display = 'inline-block';
-  }
-
-  window.nextQuestion = function(){ currentQ++; loadQuestion(); }
-
-  function endQuiz(){
-    document.getElementById('quizQuestion').textContent = '';
-    document.getElementById('quizOptions').innerHTML   = '';
-    document.getElementById('quizResult').textContent  = '';
-    document.getElementById('quizNext').style.display  = 'none';
-    const badge = document.getElementById('quizBadge');
-    const scoreEl = document.getElementById('quizScore');
-    badge.style.display = scoreEl.style.display = 'block';
-    let title = score >= 7 ? 'Peace Ambassador! 🏆' : score >= 5 ? 'Peace Advocate! 🕊️' : score >= 3 ? 'Peace Learner! 🌱' : 'Keep Learning! 📚';
-    badge.textContent   = score >= 7 ? '🏆' : score >= 5 ? '🕊️' : '📚';
-    scoreEl.textContent = `You scored ${score}/${quizData.length} — ${title}`;
-  }
-
-  loadQuestion();
-
-  // ===== LETTERS TO STRANGERS =====
-  window.showLetterTab = function(tab, btn){
-    document.querySelectorAll('.letter-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('letterWrite').style.display = tab === 'write' ? 'block' : 'none';
-    document.getElementById('letterRead').style.display  = tab === 'read'  ? 'block' : 'none';
-    if(tab === 'read') loadLetters();
-  }
-
-  function loadLetters(){
-    const list = document.getElementById('lettersList');
-    list.innerHTML = '<div class="loading">⏳ Loading letters...</div>';
-    onValue(lettersRef, (snap) => {
-      list.innerHTML = '';
-      const data = snap.val();
-      document.getElementById('adminLetterCount').textContent = data ? Object.keys(data).length : 0;
-      if(!data){ list.innerHTML = '<div class="empty-state"><span class="icon">💌</span>No letters yet. Be the first!</div>'; return; }
-      Object.entries(data).reverse().forEach(([,l]) => {
-        const card = document.createElement('div');
-        card.className = 'letter-card';
-        card.innerHTML = `<div class="letter-to">${esc(l.to)}</div><div class="letter-body">${esc(l.body)}</div><div class="letter-time">🕐 ${esc(l.time)}</div>`;
-        list.appendChild(card);
-      });
-    }, { onlyOnce: true });
-  }
-
-  window.sendLetter = async function(){
-    const to   = document.getElementById('letterTo').value.trim();
-    const body = document.getElementById('letterBody').value.trim();
-    if(!to || !body){ showToast('⚠️ Please fill in both fields!', true); return; }
-    if(containsBadWord(body) || containsBadWord(to)){ showToast('🚫 Please keep your letter peaceful!', true); return; }
-    const btn = document.getElementById('letterBtn');
-    btn.disabled = true; btn.textContent = '⏳ Sending...';
-    const now  = new Date();
-    const time = now.toLocaleDateString('en-GB', {day:'2-digit',month:'short'}) + ' ' + now.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'});
-    await push(lettersRef, { to, body, time });
-    document.getElementById('letterTo').value   = '';
-    document.getElementById('letterBody').value = '';
-    btn.disabled = false; btn.textContent = '💌 Send Your Letter';
-    showToast('💌 Your letter has been sent to a stranger!');
-  }
-
-  // ===== ADD MESSAGE =====
-  window.addMessage = async function(){
-    const name    = document.getElementById('nameInput').value.trim();
-    const country = document.getElementById('countryInput').value.trim();
-    const text    = document.getElementById('messageInput').value.trim();
-    if(!name || !text){ showToast('⚠️ Please enter your name and message!', true); return; }
-    if(containsBadWord(text) || containsBadWord(name)){ showToast('🚫 Please keep your message peaceful and respectful!', true); return; }
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true; btn.textContent = '⏳ Sending...';
-    const now  = new Date();
-    const time = now.toLocaleDateString('en-GB', {day:'2-digit',month:'short'}) + ' ' + now.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'});
-    await push(msgsRef, { name, country: country || 'World 🌍', text, color: selectedColor, time, reactions: {}, pinned: false });
-    document.getElementById('nameInput').value    = '';
-    document.getElementById('countryInput').value = '';
-    document.getElementById('messageInput').value = '';
-    btn.disabled = false; btn.textContent = '🕊️ Send My Peace Message';
-    showToast('🕊️ Your peace message has been shared with the world!');
-    document.querySelector('.wall-section').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  // ===== ADMIN =====
-  window.openAdminLogin  = () => document.getElementById('adminOverlay').classList.add('show');
-  window.closeAdminLogin = () => document.getElementById('adminOverlay').classList.remove('show');
-
-  window.adminLogin = function(){
-    const user = document.getElementById('adminUser').value;
-    const pass = document.getElementById('adminPass').value;
-    if(user === 'snowfox' && pass === '13021979'){
-      document.getElementById('adminOverlay').classList.remove('show');
-      document.getElementById('adminDashboard').classList.add('show');
-      showToast('✅ Welcome, Admin!');
-    } else {
-      showToast('❌ Wrong credentials!', true);
-    }
-  }
-
-  window.adminLogout = function(){
-    document.getElementById('adminDashboard').classList.remove('show');
-    showToast('👋 Logged out!');
-  }
-
-  function renderAdminMsgs(data){
-    const container = document.getElementById('adminMsgs');
-    if(!container) return;
-    container.innerHTML = '';
-    if(!data || Object.keys(data).length === 0){
-      container.innerHTML = '<div class="loading">No messages yet.</div>';
-      return;
-    }
-    Object.entries(data).reverse().forEach(([key, m]) => {
-      const card = document.createElement('div');
-      card.className = 'admin-msg-card';
-      card.innerHTML = `
-        <div class="msg-info">
-          <strong>✨ ${esc(m.name)} — ${esc(m.country)}</strong>
-          <p>${esc(m.text)}</p>
-          <small style="color:rgba(255,255,255,0.4)">🕐 ${esc(m.time)}</small>
+        <div class="impact-grid">
+            <div class="stat-card"><span class="stat-number" id="count-msg">0</span><span>Messages</span></div>
+            <div class="stat-card"><span class="stat-number" id="count-stand">0</span><span>Standing Together</span></div>
+            <div class="stat-card"><span class="stat-number" id="count-pledge">0</span><span>Peace Pledges</span></div>
         </div>
-        <div class="admin-actions">
-          <button class="admin-pin-btn" onclick="togglePin('${key}',${m.pinned})">${m.pinned ? '📌 Unpin' : '📌 Pin'}</button>
-          <button class="admin-del-btn" onclick="deleteMsg('${key}')">🗑️ Delete</button>
-        </div>`;
-      container.appendChild(card);
-    });
-  }
 
-  window.deleteMsg = function(key){
-    if(!confirm('Are you sure you want to delete this message?')) return;
-    remove(ref(db, 'messages/' + key));
-    showToast('🗑️ Message deleted!');
-  }
+        <section class="wall-section" id="wall">
+            <h2 style="text-align:center; margin-bottom:40px; font-size:2.5rem;">Global Peace Wall</h2>
+            <div class="message-form">
+                <textarea id="msg-input" placeholder="Type your message of peace here..."></textarea>
+                <button class="btn" style="width:100%" onclick="sendMsg()">Post to the Wall</button>
+            </div>
+            <div class="messages-container" id="msg-display"></div>
+        </section>
 
-  window.togglePin = function(key, isPinned){
-    update(ref(db, 'messages/' + key), { pinned: !isPinned });
-    showToast(isPinned ? '📌 Unpinned!' : '📌 Message pinned!');
-  }
+        <section class="feature-box">
+            <h2>Daily Peace Challenge</h2>
+            <p id="challenge-txt" style="margin:20px 0; font-size:1.3rem; color:var(--accent);">Loading...</p>
+            <button class="btn" onclick="completeTask()">I Did This!</button>
+        </section>
 
-  window.exportData = async function(){
-    const snap = await get(msgsRef);
-    const data = snap.val() || {};
-    const json = JSON.stringify(data, null, 2);
-    const blob = new Blob([json], { type: 'application/json' });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.href = url; a.download = 'peace-messages-backup.json';
-    a.click();
-    showToast('💾 Backup downloaded!');
-  }
+        <footer>
+            <p>"You came here as a stranger. You leave here as part of something bigger."</p>
+            <p style="margin-top:15px;">SnowFox Peace Project &copy; 2026</p>
+            <div class="admin-btn" onclick="adminLogin()">⚙️</div>
+        </footer>
+    </div>
 
-  // ===== TOAST =====
-  window.showToast = function(msg, warn = false){
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.background = warn ? 'linear-gradient(135deg,#f7971e,#ffd200)' : 'linear-gradient(135deg,#74ebd5,#9face6)';
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
+    <!-- Admin Panel -->
+    <div id="admin-panel">
+        <button onclick="closeAdmin()" style="float:right; background:red; color:white; padding:10px;">Exit Admin</button>
+        <h2>Admin Dashboard</h2>
+        <div id="admin-list" style="margin-top:30px;"></div>
+    </div>
 
-  function esc(s = ''){
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-</script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, push, onValue, set, update, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDZVq6MBCltPzsAmGYvecSWCHRz2ncJlAw",
+            authDomain: "snowfox-peace.firebaseapp.com",
+            databaseURL: "https://snowfox-peace-default-rtdb.firebaseio.com",
+            projectId: "snowfox-peace",
+            storageBucket: "snowfox-peace.firebasestorage.app",
+            messagingSenderId: "85958101980",
+            appId: "1:85958101980:web:0a19083d2d00e6b3fe9d19"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // --- INTRO TIMING (The "Video" feel) ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const t1 = document.getElementById('t1');
+            const t2 = document.getElementById('t2');
+            const t3 = document.getElementById('t3');
+            const lbox = document.getElementById('l-box');
+            const overlay = document.getElementById('intro-overlay');
+            const main = document.getElementById('main-content');
+
+            setTimeout(() => t1.classList.add('active'), 500);
+            setTimeout(() => t1.classList.remove('active'), 2500);
+            
+            setTimeout(() => t2.classList.add('active'), 3500);
+            setTimeout(() => t2.classList.remove('active'), 5500);
+
+            setTimeout(() => t3.classList.add('active'), 6500);
+            setTimeout(() => t3.classList.remove('active'), 8500);
+
+            setTimeout(() => lbox.classList.add('active'), 9500);
+            
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                main.style.opacity = '1';
+                setTimeout(() => { overlay.style.display = 'none'; }, 1500);
+            }, 12500);
+        });
+
+        // --- CORE FEATURES ---
+        window.sendMsg = () => {
+            const text = document.getElementById('msg-input').value.trim();
+            if(!text) return;
+            const bad = ['hate','kill','war','violence'];
+            let clean = text;
+            bad.forEach(w => { clean = clean.replace(new RegExp(w, 'gi'), '***'); });
+            
+            push(ref(db, 'messages'), { text: clean, time: Date.now() });
+            document.getElementById('msg-input').value = '';
+        };
+
+        onValue(ref(db, 'messages'), (snap) => {
+            const disp = document.getElementById('msg-display');
+            disp.innerHTML = '';
+            const data = snap.val();
+            if(data) {
+                const list = Object.entries(data).reverse();
+                list.forEach(([id, m]) => {
+                    const div = document.createElement('div');
+                    div.className = 'msg-card';
+                    div.innerHTML = `<p>${m.text}</p><small style="color:#555">${new Date(m.time).toLocaleDateString()}</small>`;
+                    disp.appendChild(div);
+                });
+                document.getElementById('count-msg').innerText = list.length;
+            }
+        });
+
+        // Stats
+        onValue(ref(db, 'stand'), s => document.getElementById('count-stand').innerText = s.val() || 0);
+        onValue(ref(db, 'pledges'), s => document.getElementById('count-pledge').innerText = s.val() || 0);
+
+        // Daily Challenge
+        const tasks = ["Compliment a stranger.", "Listen to a new peace song.", "Post a positive quote.", "Practice 2 minutes of silence.", "Thank a teacher today."];
+        document.getElementById('challenge-txt').innerText = tasks[new Date().getDay() % tasks.length];
+
+        // Admin
+        window.adminLogin = () => {
+            const u = prompt("User:"), p = prompt("Pass:");
+            if(u==='snowfox' && p==='13021979') {
+                document.getElementById('admin-panel').style.display = 'block';
+                loadAdmin();
+            }
+        };
+        window.closeAdmin = () => document.getElementById('admin-panel').style.display='none';
+        function loadAdmin() {
+            onValue(ref(db, 'messages'), (snap) => {
+                const list = document.getElementById('admin-list');
+                list.innerHTML = '';
+                if(snap.val()) Object.entries(snap.val()).forEach(([id, m]) => {
+                    const row = document.createElement('div');
+                    row.innerHTML = `<div style="background:#222; margin:5px; padding:10px;">${m.text} <button onclick="delMsg('${id}')">DEL</button></div>`;
+                    list.appendChild(row);
+                });
+            });
+        }
+        window.delMsg = (id) => { if(confirm("Delete?")) remove(ref(db, 'messages/'+id)); };
+
+    </script>
 </body>
 </html>
