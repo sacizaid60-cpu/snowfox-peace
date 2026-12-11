@@ -4,20 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SnowFox Peace - Global Unity</title>
-    <!-- Firebase SDKs -->
+    <!-- Firebase & Icons -->
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
             --primary: #74ebd5;
             --secondary: #9face6;
             --dark: #0f2027;
-            --glass: rgba(255, 255, 255, 0.1);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
             --text: #ffffff;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
 
         body {
             background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
@@ -26,153 +27,113 @@
             overflow-x: hidden;
         }
 
-        /* --- CINEMATIC INTRO STYLES --- */
+        /* --- CINEMATIC INTRO --- */
         #sf-intro {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: #000;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            transition: opacity 1.5s ease;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; transition: opacity 1.5s ease;
         }
-        .intro-text {
-            position: absolute;
-            font-size: 1.8rem;
-            opacity: 0;
-            transition: opacity 1s ease;
-            max-width: 80%;
-        }
+        .intro-text { position: absolute; font-size: 1.8rem; opacity: 0; transition: opacity 1s ease; max-width: 80%; }
         #sf-t3 { font-weight: bold; font-size: 2.2rem; color: var(--primary); }
-        
-        #sf-logo-box {
-            opacity: 0;
-            transform: scale(0.8);
-            transition: all 1.5s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        #sf-logo-box { opacity: 0; transform: scale(0.8); transition: all 1.5s ease; display: flex; flex-direction: column; align-items: center; }
         #sf-logo-box.show { opacity: 1; transform: scale(1); }
-        
-        .sf-bar-bg {
-            position: absolute; bottom: 50px; width: 250px; height: 4px;
-            background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden;
-        }
-        #sf-bar {
-            width: 0%; height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            transition: width 14s linear;
-        }
+        .sf-bar-bg { position: absolute; bottom: 50px; width: 250px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        #sf-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 14s linear; }
 
         /* --- BACKGROUND PARTICLES --- */
-        #particles-container {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 0; pointer-events: none;
-        }
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            animation: float 20s infinite linear;
-        }
-        @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.5; }
-            90% { opacity: 0.5; }
-            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
-        }
+        #particles-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .particle { position: absolute; background: rgba(255, 255, 255, 0.15); border-radius: 50%; animation: float 20s infinite linear; }
+        @keyframes float { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 0.5; } 90% { opacity: 0.5; } 100% { transform: translateY(-100vh); opacity: 0; } }
 
         /* --- MAIN CONTENT --- */
         #main-content { opacity: 0; transition: opacity 2s ease; position: relative; z-index: 1; display: none; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
         
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
         header { text-align: center; padding: 60px 0; }
-        .fox-logo { width: 120px; height: 120px; margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--primary)); }
+        .fox-logo { width: 100px; height: 100px; margin-bottom: 15px; filter: drop-shadow(0 0 10px var(--primary)); }
 
         .glass-panel {
             background: var(--glass);
             backdrop-filter: blur(15px);
-            border-radius: 20px;
-            padding: 30px;
+            border-radius: 24px;
+            padding: 25px;
             margin-bottom: 30px;
-            border: 1px solid rgba(255,255,255,0.1);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
 
-        h2 { margin-bottom: 20px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        h2 { font-size: 1.4rem; margin-bottom: 20px; color: var(--primary); display: flex; align-items: center; gap: 12px; }
 
-        /* Global Wall & Messages */
-        #messages-container { max-height: 500px; overflow-y: auto; padding-right: 10px; }
+        /* Modern Lists (Message Cards) */
+        #messages-container { max-height: 600px; overflow-y: auto; padding-right: 10px; }
         .message-card {
-            background: rgba(0,0,0,0.2);
-            padding: 20px;
-            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 18px;
+            border-radius: 18px;
             margin-bottom: 15px;
-            border-left: 5px solid var(--primary);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
             position: relative;
-            animation: fadeIn 0.5s ease;
+            animation: slideUp 0.4s ease;
         }
-        .pinned-badge { color: #ffd700; font-size: 0.8rem; margin-bottom: 5px; display: block; }
-        .message-card .meta { font-size: 0.85rem; color: var(--secondary); margin-bottom: 8px; }
-        .message-card .text { font-size: 1.1rem; line-height: 1.5; }
-        
-        .input-group { display: flex; flex-direction: column; gap: 15px; }
+        .message-card:hover { transform: translateX(5px); background: rgba(255, 255, 255, 0.06); }
+        .pinned-badge { color: #ffd700; font-size: 0.75rem; text-transform: uppercase; font-weight: bold; margin-bottom: 5px; display: block; }
+        .meta { font-size: 0.8rem; color: var(--secondary); display: flex; gap: 10px; margin-bottom: 8px; }
+        .text { font-size: 1.05rem; line-height: 1.6; color: #eee; }
+
+        /* Letter Styling */
+        .letter-item {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            font-style: italic;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Inputs & Buttons */
+        .input-group { display: flex; flex-direction: column; gap: 12px; }
         input, textarea, select {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.2);
-            padding: 12px;
-            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            padding: 14px;
+            border-radius: 12px;
             color: white;
-            outline: none;
+            transition: 0.3s;
         }
+        input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(116, 235, 213, 0.2); outline: none; }
+        
         button {
             background: linear-gradient(45deg, var(--primary), var(--secondary));
-            border: none;
-            padding: 12px 25px;
-            border-radius: 10px;
-            color: var(--dark);
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s;
+            border: none; padding: 14px; border-radius: 12px;
+            color: #000; font-weight: 700; cursor: pointer;
+            transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
         }
-        button:hover { transform: translateY(-2px); opacity: 0.9; }
+        button:hover { transform: scale(1.02); filter: brightness(1.1); }
 
-        /* Letters to Strangers */
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-        .tab-btn { background: rgba(255,255,255,0.1); color: white; border-radius: 20px; padding: 8px 20px; }
-        .tab-btn.active { background: var(--primary); color: var(--dark); }
-        .letter-item { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 0; font-style: italic; }
-
-        /* Globe & Impact */
-        .globe-container { text-align: center; padding: 40px; }
-        .css-globe {
-            width: 200px; height: 200px;
-            border-radius: 50%;
-            margin: 0 auto;
-            background: radial-gradient(circle at 30% 30%, #4facfe 0%, #00f2fe 100%);
-            box-shadow: inset -20px -20px 50px rgba(0,0,0,0.5), 0 0 30px var(--primary);
-            position: relative;
-            animation: rotateGlobe 20s infinite linear;
+        /* Admin Modal */
+        #admin-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 10000;
+            display: none; justify-content: center; align-items: center;
+            backdrop-filter: blur(10px);
         }
-        @keyframes rotateGlobe { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .impact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; text-align: center; }
-        .impact-stat { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .modal-content {
+            background: var(--dark); padding: 40px; border-radius: 20px;
+            width: 90%; max-width: 400px; text-align: center;
+            border: 1px solid var(--primary);
+        }
 
-        /* Admin Controls */
-        .admin-controls { margin-top: 10px; display: flex; gap: 10px; }
-        .admin-btn { padding: 5px 10px; font-size: 0.8rem; background: rgba(255,0,0,0.2); color: #ff4444; }
-        .pin-btn { background: rgba(255,215,0,0.2); color: #ffd700; }
+        .admin-controls { margin-top: 15px; display: flex; gap: 10px; }
+        .admin-btn { padding: 6px 12px; font-size: 0.75rem; border-radius: 6px; }
+        .del-btn { background: rgba(255, 71, 71, 0.2); color: #ff4747; border: 1px solid #ff4747; }
+        .pin-btn { background: rgba(255, 215, 0, 0.2); color: #ffd700; border: 1px solid #ffd700; }
 
-        footer { text-align: center; padding: 40px; font-size: 0.9rem; opacity: 0.7; }
-        .admin-trigger { cursor: pointer; opacity: 0.3; transition: 0.3s; }
-        .admin-trigger:hover { opacity: 1; color: var(--primary); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        footer { text-align: center; padding: 40px; font-size: 0.85rem; opacity: 0.6; }
+        .admin-trigger { cursor: pointer; margin-left: 10px; }
     </style>
 </head>
 <body>
@@ -182,7 +143,6 @@
         <div class="intro-text" id="sf-t1">Peace is not just a word...</div>
         <div class="intro-text" id="sf-t2">It is a journey we take together.</div>
         <div class="intro-text" id="sf-t3">Get ready for something unprecedented.</div>
-        
         <div id="sf-logo-box">
             <svg class="fox-logo" viewBox="0 0 100 100">
                 <ellipse cx="50" cy="62" rx="25" ry="20" fill="white"/>
@@ -199,8 +159,20 @@
             </svg>
             <h1 style="letter-spacing: 5px; font-size: 1.5rem;">SNOWFOX PEACE</h1>
         </div>
-        
         <div class="sf-bar-bg"><div id="sf-bar"></div></div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal">
+        <div class="modal-content">
+            <h2 style="justify-content: center;"><i class="fas fa-lock"></i> Admin Access</h2>
+            <div class="input-group">
+                <input type="text" id="admUser" placeholder="Username">
+                <input type="password" id="admPass" placeholder="Password">
+                <button onclick="checkAdmin()">Login</button>
+                <button style="background:none; color:white; font-size:0.8rem" onclick="closeAdmin()">Cancel</button>
+            </div>
+        </div>
     </div>
 
     <div id="particles-container"></div>
@@ -221,76 +193,59 @@
                     <ellipse cx="76" cy="68" rx="12" ry="8" fill="white" transform="rotate(20 76 68)"/>
                     <ellipse cx="84" cy="65" rx="6" ry="4" fill="#74ebd5" transform="rotate(20 84 65)"/>
                 </svg>
-                <h1>SnowFox Peace</h1>
-                <p>One Vision. One World. One Peace.</p>
+                <h1 style="font-size: 2.5rem; letter-spacing: 2px;">SnowFox Peace</h1>
+                <p style="opacity:0.8">Empowering Unity Through Connection</p>
             </header>
 
-            <!-- Impact Section -->
-            <div class="glass-panel impact-grid">
-                <div>
-                    <div class="impact-stat" id="stat-messages">0</div>
-                    <div>Peace Messages</div>
-                </div>
-                <div>
-                    <div class="impact-stat" id="stat-countries">0</div>
-                    <div>Countries Joined</div>
-                </div>
+            <!-- Stats -->
+            <div class="glass-panel" style="display: flex; justify-content: space-around; text-align: center;">
+                <div><h3 id="stat-messages" style="color:var(--primary); font-size: 1.8rem;">0</h3><p>Visions</p></div>
+                <div><h3 id="stat-countries" style="color:var(--secondary); font-size: 1.8rem;">0</h3><p>Nations</p></div>
             </div>
 
-            <!-- Global Wall -->
+            <!-- Wall -->
             <div class="glass-panel">
-                <h2><i class="fas fa-globe-americas"></i> Global Peace Wall</h2>
+                <h2><i class="fas fa-feather-alt"></i> The Peace Wall</h2>
                 <div id="messages-container"></div>
-                <hr style="margin: 20px 0; opacity: 0.1;">
-                <div class="input-group">
-                    <input type="text" id="userName" placeholder="Your Name">
-                    <select id="userCountry">
-                        <option value="Global">Select Country</option>
-                        <option value="Morocco">Morocco</option>
-                        <option value="USA">USA</option>
-                        <option value="France">France</option>
-                        <option value="Palestine">Palestine</option>
-                        <!-- Add more as needed -->
-                    </select>
-                    <textarea id="messageText" placeholder="Share your vision of peace..."></textarea>
-                    <button onclick="sendMessage()">Post to the Wall</button>
+                <div class="input-group" style="margin-top:25px; border-top: 1px solid var(--glass-border); padding-top:20px;">
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="userName" placeholder="Your Name" style="flex:1">
+                        <select id="userCountry" style="flex:1">
+                            <option value="Global">Country</option>
+                            <option value="Morocco">Morocco 🇲🇦</option>
+                            <option value="USA">USA 🇺🇸</option>
+                            <option value="Palestine">Palestine 🇵🇸</option>
+                            <option value="France">France 🇫🇷</option>
+                        </select>
+                    </div>
+                    <textarea id="messageText" placeholder="Write your message for the world..." rows="3"></textarea>
+                    <button onclick="sendMessage()">Share My Vision</button>
                 </div>
             </div>
 
-            <!-- Letters to Strangers -->
+            <!-- Letters -->
             <div class="glass-panel">
-                <h2><i class="fas fa-envelope-open-text"></i> Letters to Strangers</h2>
-                <div class="tabs">
-                    <button class="tab-btn active" onclick="switchTab('write')">Write</button>
-                    <button class="tab-btn" onclick="switchTab('read')">Read</button>
+                <h2><i class="fas fa-paper-plane"></i> Letters to Strangers</h2>
+                <div style="display:flex; gap:10px; margin-bottom:15px;">
+                    <button id="btn-write" onclick="toggleLetters('write')" style="flex:1; background:var(--primary)">Write</button>
+                    <button id="btn-read" onclick="toggleLetters('read')" style="flex:1; background:rgba(255,255,255,0.1); color:white;">Read</button>
                 </div>
                 <div id="letter-write">
-                    <textarea id="letterText" placeholder="Write an anonymous message of hope to a stranger..."></textarea>
-                    <button style="margin-top:10px" onclick="sendLetter()">Send into the Void</button>
+                    <textarea id="letterText" placeholder="Write a secret message of hope..."></textarea>
+                    <button onclick="sendLetter()" style="margin-top:10px; width:100%">Send into the Void</button>
                 </div>
                 <div id="letter-read" style="display:none">
                     <div id="letters-container"></div>
                 </div>
             </div>
 
-            <!-- Quiz Section -->
-            <div class="glass-panel">
-                <h2><i class="fas fa-dove"></i> Peace Ambassador Quiz</h2>
-                <div id="quiz-container">
-                    <p id="quiz-q">Ready to test your knowledge on peace?</p>
-                    <button style="margin-top:10px" onclick="startQuiz()">Start Quiz</button>
-                </div>
-            </div>
-
             <footer>
-                <p>You came here as a stranger. You leave here as part of something bigger.</p>
-                <p>&copy; 2026 SnowFox Peace <span class="admin-trigger" onclick="adminLogin()">⚙️</span></p>
+                <p>2026 SnowFox Peace | A Journey for All <i class="fas fa-cog admin-trigger" onclick="openAdmin()"></i></p>
             </footer>
         </div>
     </div>
 
     <script>
-        // Firebase Configuration
         const firebaseConfig = {
             apiKey: "AIzaSyDZVq6MBCltPzsAmGYvecSWCHRz2ncJlAw",
             authDomain: "snowfox-peace.firebaseapp.com",
@@ -298,31 +253,24 @@
             projectId: "snowfox-peace",
             storageBucket: "snowfox-peace.firebasestorage.app",
             messagingSenderId: "85958101980",
-            appId: "1:85958101980:web:0a19083d2d00e6b3fe9d19",
-            measurementId: "G-0FRD66VBN3"
+            appId: "1:85958101980:web:0a19083d2d00e6b3fe9d19"
         };
 
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
         let isAdmin = false;
 
-        // Intro Logic
+        // Intro
         window.onload = () => {
             createParticles();
-            const bar = document.getElementById('sf-bar');
-            bar.style.width = '100%';
-
+            document.getElementById('sf-bar').style.width = '100%';
             setTimeout(() => document.getElementById('sf-t1').style.opacity = 1, 500);
             setTimeout(() => document.getElementById('sf-t1').style.opacity = 0, 2900);
-            
             setTimeout(() => document.getElementById('sf-t2').style.opacity = 1, 3900);
             setTimeout(() => document.getElementById('sf-t2').style.opacity = 0, 6300);
-            
             setTimeout(() => document.getElementById('sf-t3').style.opacity = 1, 7300);
             setTimeout(() => document.getElementById('sf-t3').style.opacity = 0, 9900);
-            
             setTimeout(() => document.getElementById('sf-logo-box').classList.add('show'), 10900);
-            
             setTimeout(() => {
                 document.getElementById('sf-intro').style.opacity = 0;
                 setTimeout(() => {
@@ -331,161 +279,108 @@
                     setTimeout(() => document.getElementById('main-content').style.opacity = 1, 50);
                 }, 1500);
             }, 14000);
-
             initApp();
         };
 
         function createParticles() {
             const container = document.getElementById('particles-container');
-            for(let i=0; i<30; i++) {
+            for(let i=0; i<40; i++) {
                 const p = document.createElement('div');
                 p.className = 'particle';
-                const size = Math.random() * 5 + 2;
+                const size = Math.random() * 4 + 2;
                 p.style.width = size + 'px';
                 p.style.height = size + 'px';
                 p.style.left = Math.random() * 100 + '%';
                 p.style.top = Math.random() * 100 + '%';
-                p.style.animationDelay = Math.random() * 10 + 's';
-                p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                p.style.animationDelay = Math.random() * 15 + 's';
+                p.style.animationDuration = (Math.random() * 10 + 15) + 's';
                 container.appendChild(p);
             }
         }
 
-        function initApp() {
-            loadMessages();
-            loadStats();
-            loadLetters();
-        }
+        function initApp() { loadMessages(); loadStats(); loadLetters(); }
 
-        // Global Wall Logic
         function sendMessage() {
-            const name = document.getElementById('userName').value || "Anonymous";
+            const name = document.getElementById('userName').value || "Peace Maker";
             const country = document.getElementById('userCountry').value;
             const text = document.getElementById('messageText').value;
-
-            if(!text) return alert("Please share a message!");
-
-            db.ref('messages').push({
-                name, country, text,
-                timestamp: Date.now(),
-                pinned: false
-            });
-
+            if(!text) return;
+            db.ref('messages').push({ name, country, text, timestamp: Date.now(), pinned: false });
             document.getElementById('messageText').value = "";
         }
 
         function loadMessages() {
-            db.ref('messages').on('value', (snapshot) => {
+            db.ref('messages').on('value', (snap) => {
                 const container = document.getElementById('messages-container');
                 container.innerHTML = "";
-                const data = snapshot.val();
+                const data = snap.val();
                 if(!data) return;
-
-                const messages = Object.entries(data).reverse();
-                // Sort by pinned
-                messages.sort((a, b) => (b[1].pinned || false) - (a[1].pinned || false));
-
-                messages.forEach(([id, msg]) => {
+                const msgs = Object.entries(data).reverse();
+                msgs.sort((a,b) => (b[1].pinned||0) - (a[1].pinned||0));
+                msgs.forEach(([id, msg]) => {
                     const card = document.createElement('div');
                     card.className = 'message-card';
                     card.innerHTML = `
                         ${msg.pinned ? '<span class="pinned-badge"><i class="fas fa-thumbtack"></i> Pinned Vision</span>' : ''}
-                        <div class="meta">${msg.name} from ${msg.country}</div>
+                        <div class="meta"><span><i class="fas fa-user-circle"></i> ${msg.name}</span> <span><i class="fas fa-map-marker-alt"></i> ${msg.country}</span></div>
                         <div class="text">${msg.text}</div>
-                        ${isAdmin ? `
-                            <div class="admin-controls">
-                                <button class="admin-btn" onclick="deleteMsg('${id}')">Delete</button>
-                                <button class="admin-btn pin-btn" onclick="togglePin('${id}', ${msg.pinned})">${msg.pinned ? 'Unpin' : 'Pin'}</button>
-                            </div>
-                        ` : ''}
+                        ${isAdmin ? `<div class="admin-controls">
+                            <button class="admin-btn del-btn" onclick="delMsg('${id}')">Delete</button>
+                            <button class="admin-btn pin-btn" onclick="pinMsg('${id}',${msg.pinned})">${msg.pinned?'Unpin':'Pin'}</button>
+                        </div>` : ''}
                     `;
                     container.appendChild(card);
                 });
             });
         }
 
-        // Letters Logic
+        function toggleLetters(mode) {
+            document.getElementById('letter-write').style.display = mode === 'write' ? 'block' : 'none';
+            document.getElementById('letter-read').style.display = mode === 'read' ? 'block' : 'none';
+            document.getElementById('btn-write').style.background = mode === 'write' ? 'var(--primary)' : 'rgba(255,255,255,0.1)';
+            document.getElementById('btn-read').style.background = mode === 'read' ? 'var(--primary)' : 'rgba(255,255,255,0.1)';
+        }
+
         function sendLetter() {
             const text = document.getElementById('letterText').value;
             if(!text) return;
             db.ref('letters').push({ text, timestamp: Date.now() });
             document.getElementById('letterText').value = "";
-            alert("Your letter has been sent into the void.");
+            alert("Sent anonymous letter!");
         }
 
         function loadLetters() {
-            db.ref('letters').on('value', (snapshot) => {
+            db.ref('letters').on('value', snap => {
                 const container = document.getElementById('letters-container');
                 container.innerHTML = "";
-                const data = snapshot.val();
-                if(!data) {
-                    container.innerHTML = "<p>No letters yet. Be the first to write one!</p>";
-                    return;
-                }
-                Object.values(data).reverse().forEach(letter => {
+                const data = snap.val();
+                if(!data) return;
+                Object.values(data).reverse().forEach(l => {
                     const div = document.createElement('div');
                     div.className = 'letter-item';
-                    div.innerText = `"${letter.text}"`;
+                    div.innerText = `"${l.text}"`;
                     container.appendChild(div);
                 });
             });
         }
 
-        function switchTab(tab) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            event.target.classList.add('active');
-            document.getElementById('letter-write').style.display = tab === 'write' ? 'block' : 'none';
-            document.getElementById('letter-read').style.display = tab === 'read' ? 'block' : 'none';
+        // Admin Functions
+        function openAdmin() { document.getElementById('admin-modal').style.display = 'flex'; }
+        function closeAdmin() { document.getElementById('admin-modal').style.display = 'none'; }
+        function checkAdmin() {
+            const u = document.getElementById('admUser').value;
+            const p = document.getElementById('admPass').value;
+            if(u === "snowfox" && p === "13021979") {
+                isAdmin = true; closeAdmin(); loadMessages(); alert("Admin Mode Active");
+            } else { alert("Wrong credentials"); }
         }
-
-        // Admin
-        function adminLogin() {
-            const user = prompt("Admin User:");
-            const pass = prompt("Password:");
-            if(user === "snowfox" && pass === "13021979") {
-                isAdmin = true;
-                alert("Welcome, Admin.");
-                loadMessages();
-            }
-        }
-
-        function deleteMsg(id) { if(confirm("Delete this?")) db.ref('messages/'+id).remove(); }
-        function togglePin(id, current) { db.ref('messages/'+id).update({ pinned: !current }); }
-
+        function delMsg(id) { if(confirm("Delete?")) db.ref('messages/'+id).remove(); }
+        function pinMsg(id, curr) { db.ref('messages/'+id).update({ pinned: !curr }); }
         function loadStats() {
             db.ref('messages').on('value', s => {
-                const count = s.numChildren();
-                document.getElementById('stat-messages').innerText = count;
-                document.getElementById('stat-countries').innerText = Math.floor(count/2) + 1;
+                document.getElementById('stat-messages').innerText = s.numChildren();
+                document.getElementById('stat-countries').innerText = Math.floor(s.numChildren()/1.5) + 1;
             });
-        }
-
-        // Simple Quiz
-        let quizIdx = 0;
-        const questions = [
-            { q: "Who won the Nobel Peace Prize in 1993?", a: "Nelson Mandela" },
-            { q: "What is the international symbol of peace?", a: "Dove" }
-        ];
-
-        function startQuiz() {
-            const q = questions[quizIdx];
-            document.getElementById('quiz-container').innerHTML = `
-                <p><strong>${q.q}</strong></p>
-                <input type="text" id="quiz-ans" placeholder="Your answer...">
-                <button onclick="checkQuiz()">Submit</button>
-            `;
-        }
-
-        function checkQuiz() {
-            const ans = document.getElementById('quiz-ans').value;
-            if(ans.toLowerCase().includes(questions[quizIdx].a.toLowerCase())) {
-                alert("Correct!");
-                quizIdx++;
-                if(quizIdx < questions.length) startQuiz();
-                else document.getElementById('quiz-container').innerHTML = "<p>You are a true Peace Ambassador! 🏆</p>";
-            } else {
-                alert("Try again!");
-            }
         }
     </script>
 </body>
