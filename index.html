@@ -8,7 +8,19 @@
 <style>
 :root{--accent:#00d2ff;--bg:#0a0f18;--card:rgba(255,255,255,0.05);--text:#e0e0e0}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body{
+  font-family:'Inter',sans-serif;
+  background: linear-gradient(135deg,#0a0f18 0%,#0d1b2a 50%,#0a0f18 100%);
+  color:var(--text);overflow-x:hidden;min-height:100vh;
+}
+
+/* STARS BACKGROUND */
+body::before{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:radial-gradient(white 1px,transparent 1px);
+  background-size:60px 60px;opacity:0.04;pointer-events:none;z-index:0;
+}
+nav,section,header,footer,div{position:relative;z-index:1}
 
 /* ===== CINEMATIC INTRO ===== */
 #intro{
@@ -19,20 +31,19 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overf
 }
 .i-text{
   font-size:2.5rem;font-weight:300;color:#fff;
-  text-align:center;position:absolute;width:80%;
+  text-align:center;position:absolute;width:85%;
   opacity:0;transform:translateY(30px);
-  transition:all 1.2s ease;letter-spacing:3px;
-  line-height:1.5;
+  transition:all 1.2s ease;letter-spacing:3px;line-height:1.6;
 }
 .i-text.on{opacity:1;transform:translateY(0)}
 #i-logo{
-  opacity:0;transform:scale(0.7);
+  opacity:0;transform:scale(0.7);position:absolute;
   transition:all 1.5s ease;text-align:center;
-  position:absolute;display:flex;flex-direction:column;align-items:center;gap:15px;
+  display:flex;flex-direction:column;align-items:center;gap:15px;
 }
-#i-logo.on{opacity:1;transform:scale(1);filter:drop-shadow(0 0 30px rgba(255,255,255,0.4))}
+#i-logo.on{opacity:1;transform:scale(1);filter:drop-shadow(0 0 30px rgba(255,255,255,0.5))}
 #i-logo h2{color:white;font-size:2rem;letter-spacing:8px;font-weight:800}
-#i-bar{position:fixed;bottom:0;left:0;height:3px;background:var(--accent);width:0%;transition:width 0.8s ease}
+#i-bar{position:fixed;bottom:0;left:0;height:3px;background:var(--accent);width:0%;transition:width 0.8s ease;z-index:100000}
 
 /* ===== SITE ===== */
 #site{opacity:0;transition:opacity 2s ease}
@@ -51,7 +62,7 @@ nav{
 /* HERO */
 .hero{
   padding:100px 5%;text-align:center;
-  background:radial-gradient(ellipse at center,#1a2533 0%,var(--bg) 70%);
+  background:radial-gradient(ellipse at center,#1a2533 0%,transparent 70%);
 }
 .hero h1{font-size:3.8rem;font-weight:800;margin-bottom:20px;line-height:1.2}
 .hero p{color:#aaa;font-size:1.1rem;max-width:650px;margin:0 auto 30px}
@@ -61,7 +72,8 @@ nav{
 .btn:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(0,210,255,0.5)}
 .btn-ghost{background:rgba(255,255,255,0.05);color:white;border:1px solid rgba(255,255,255,0.15);padding:7px 16px;border-radius:20px;cursor:pointer;transition:0.3s;font-size:0.8rem}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-.btn-purple{background:#9b59b6;color:white;border:none;padding:12px 28px;border-radius:30px;font-weight:700;cursor:pointer;transition:0.3s}
+.btn-purple{background:#9b59b6;color:white;border:none;padding:12px 28px;border-radius:30px;font-weight:700;cursor:pointer;transition:0.3s;font-size:0.95rem}
+.btn-purple:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(155,89,182,0.5)}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;padding:40px 5%}
@@ -72,7 +84,7 @@ nav{
 
 /* RANDOM */
 .random-box{margin:0 5% 50px;padding:35px;background:linear-gradient(135deg,rgba(0,210,255,0.07),rgba(0,0,0,0));border:1px solid rgba(0,210,255,0.2);border-radius:20px;text-align:center}
-.random-box h3{color:var(--accent);margin-bottom:15px;font-size:1.1rem}
+.random-box h3{color:var(--accent);margin-bottom:15px}
 #random-msg{font-size:1.1rem;font-style:italic;color:#ccc;margin-bottom:20px;min-height:30px;line-height:1.6}
 
 /* SECTIONS */
@@ -81,7 +93,7 @@ section{padding:60px 5%}
 
 /* GLOBE */
 .globe-wrap{text-align:center;padding:50px 5%}
-.globe-wrap svg{animation:spin 25s linear infinite;filter:drop-shadow(0 0 15px rgba(0,210,255,0.3))}
+.globe-svg{animation:spin 25s linear infinite;filter:drop-shadow(0 0 15px rgba(0,210,255,0.3))}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
 /* MSG FORM */
@@ -94,7 +106,7 @@ input[type=text]:focus{outline:none;border-color:var(--accent)}
 /* MSG GRID */
 .msg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
 .msg-card{background:var(--card);padding:22px;border-radius:14px;border-left:4px solid var(--accent);position:relative;animation:slideIn 0.4s ease}
-.msg-card.pinned{border-left-color:gold;background:rgba(255,215,0,0.04)}
+.msg-card.pinned{border-left-color:gold;background:rgba(255,215,0,0.03)}
 @keyframes slideIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 .pin-badge{background:gold;color:#000;font-size:0.65rem;padding:3px 10px;border-radius:10px;position:absolute;top:12px;right:12px;font-weight:700}
 .msg-text{font-size:0.95rem;line-height:1.65;margin-bottom:10px}
@@ -109,7 +121,7 @@ input[type=text]:focus{outline:none;border-color:var(--accent)}
 .letter-card{background:var(--card);padding:20px;border-radius:12px;border-top:3px solid #9b59b6;animation:slideIn 0.4s ease}
 
 /* CHALLENGE */
-.challenge-card{background:linear-gradient(135deg,#16202e,var(--bg));padding:45px;border-radius:25px;text-align:center;border:1px solid rgba(0,210,255,0.12)}
+.challenge-card{background:linear-gradient(135deg,#16202e,#0a0f18);padding:45px;border-radius:25px;text-align:center;border:1px solid rgba(0,210,255,0.12)}
 .challenge-txt{font-size:1.4rem;color:var(--accent);margin:20px 0;font-weight:600;line-height:1.5}
 
 /* STAND */
@@ -138,14 +150,13 @@ footer{padding:60px 5%;text-align:center;border-top:1px solid rgba(255,255,255,0
 /* ADMIN */
 #admin-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.97);z-index:50000;padding:40px;overflow-y:auto}
 .admin-row{background:#111;padding:14px 18px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #222}
-.del-btn{background:#e74c3c;color:white;border:none;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:0.85rem}
-.pin-btn{background:#f39c12;color:#000;border:none;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:0.85rem}
+.del-btn{background:#e74c3c;color:white;border:none;padding:6px 14px;border-radius:7px;cursor:pointer}
+.pin-btn{background:#f39c12;color:#000;border:none;padding:6px 14px;border-radius:7px;cursor:pointer}
 
-/* RESPONSIVE */
 @media(max-width:600px){
   .hero h1{font-size:2.4rem}
   .i-text{font-size:1.6rem}
-  #i-logo h2{font-size:1.4rem}
+  #i-logo h2{font-size:1.3rem}
 }
 </style>
 </head>
@@ -157,64 +168,46 @@ footer{padding:60px 5%;text-align:center;border-top:1px solid rgba(255,255,255,0
   <div class="i-text" id="t2">It is a journey we take together.</div>
   <div class="i-text" id="t3" style="font-weight:800;font-size:3rem">Get ready for something<br><span style="color:#00d2ff">unprecedented.</span></div>
   <div id="i-logo">
-    <!-- BEAUTIFUL WHITE FOX SVG FOR INTRO -->
-    <svg width="120" height="120" viewBox="0 0 100 110" fill="none">
-      <!-- Left ear -->
-      <polygon points="18,58 28,8 46,50" fill="white"/>
-      <polygon points="22,54 30,18 42,48" fill="#1a3a4a"/>
-      <!-- Right ear -->
-      <polygon points="82,58 72,8 54,50" fill="white"/>
-      <polygon points="78,54 70,18 58,48" fill="#1a3a4a"/>
-      <!-- Head -->
-      <ellipse cx="50" cy="68" rx="36" ry="32" fill="white"/>
-      <!-- Cheek puffs -->
-      <ellipse cx="16" cy="74" rx="12" ry="9" fill="white"/>
-      <ellipse cx="84" cy="74" rx="12" ry="9" fill="white"/>
-      <!-- Eyes -->
-      <ellipse cx="37" cy="61" rx="6" ry="7" fill="#0a1520"/>
-      <ellipse cx="63" cy="61" rx="6" ry="7" fill="#0a1520"/>
-      <!-- Eye shine -->
-      <circle cx="40" cy="58" r="2.2" fill="white"/>
-      <circle cx="66" cy="58" r="2.2" fill="white"/>
-      <!-- Snout area -->
-      <ellipse cx="50" cy="78" rx="13" ry="9" fill="#f0f0f0"/>
-      <!-- Nose -->
-      <ellipse cx="50" cy="73" rx="4.5" ry="3" fill="#0a1520"/>
-      <!-- Mouth -->
-      <path d="M45,78 Q50,84 55,78" stroke="#0a1520" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      <!-- Whisker lines -->
-      <line x1="20" y1="74" x2="36" y2="76" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-      <line x1="20" y1="78" x2="36" y2="78" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-      <line x1="80" y1="74" x2="64" y2="76" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-      <line x1="80" y1="78" x2="64" y2="78" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+    <svg width="160" height="160" viewBox="0 0 200 200" fill="none">
+      <ellipse cx="100" cy="130" rx="55" ry="45" fill="white"/>
+      <ellipse cx="100" cy="85" rx="45" ry="40" fill="white"/>
+      <polygon points="60,55 45,10 85,50" fill="white"/>
+      <polygon points="63,52 52,20 80,48" fill="#ff6b6b"/>
+      <polygon points="140,55 155,10 115,50" fill="white"/>
+      <polygon points="137,52 148,20 120,48" fill="#ff6b6b"/>
+      <ellipse cx="85" cy="80" rx="8" ry="9" fill="#1a1a2e"/>
+      <ellipse cx="115" cy="80" rx="8" ry="9" fill="#1a1a2e"/>
+      <circle cx="88" cy="77" r="3" fill="white"/>
+      <circle cx="118" cy="77" r="3" fill="white"/>
+      <ellipse cx="100" cy="100" rx="18" ry="12" fill="#f8f8f8"/>
+      <ellipse cx="100" cy="94" rx="6" ry="4" fill="#1a1a2e"/>
+      <path d="M93,101 Q100,108 107,101" stroke="#1a1a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M145,155 Q185,120 175,90 Q165,70 150,85 Q160,100 155,120 Q148,140 140,150Z" fill="white"/>
     </svg>
     <h2>SNOWFOX PEACE</h2>
   </div>
   <div id="i-bar"></div>
 </div>
-<!-- ============ END INTRO ============ -->
 
 <!-- ============ MAIN SITE ============ -->
 <div id="site">
 
   <nav>
     <div class="logo">
-      <!-- BEAUTIFUL WHITE FOX SVG FOR NAV -->
-      <svg width="42" height="42" viewBox="0 0 100 110" fill="none">
-        <polygon points="18,58 28,8 46,50" fill="white"/>
-        <polygon points="22,54 30,18 42,48" fill="#0a0f18"/>
-        <polygon points="82,58 72,8 54,50" fill="white"/>
-        <polygon points="78,54 70,18 58,48" fill="#0a0f18"/>
-        <ellipse cx="50" cy="68" rx="36" ry="32" fill="white"/>
-        <ellipse cx="16" cy="74" rx="12" ry="9" fill="white"/>
-        <ellipse cx="84" cy="74" rx="12" ry="9" fill="white"/>
-        <ellipse cx="37" cy="61" rx="6" ry="7" fill="#0a0f18"/>
-        <ellipse cx="63" cy="61" rx="6" ry="7" fill="#0a0f18"/>
-        <circle cx="40" cy="58" r="2.2" fill="white"/>
-        <circle cx="66" cy="58" r="2.2" fill="white"/>
-        <ellipse cx="50" cy="78" rx="13" ry="9" fill="#f0f0f0"/>
-        <ellipse cx="50" cy="73" rx="4.5" ry="3" fill="#0a0f18"/>
-        <path d="M45,78 Q50,84 55,78" stroke="#0a0f18" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <svg width="42" height="42" viewBox="0 0 200 200" fill="none">
+        <ellipse cx="100" cy="130" rx="55" ry="45" fill="white"/>
+        <ellipse cx="100" cy="85" rx="45" ry="40" fill="white"/>
+        <polygon points="60,55 45,10 85,50" fill="white"/>
+        <polygon points="63,52 52,20 80,48" fill="#ff6b6b"/>
+        <polygon points="140,55 155,10 115,50" fill="white"/>
+        <polygon points="137,52 148,20 120,48" fill="#ff6b6b"/>
+        <ellipse cx="85" cy="80" rx="8" ry="9" fill="#0a0f18"/>
+        <ellipse cx="115" cy="80" rx="8" ry="9" fill="#0a0f18"/>
+        <circle cx="88" cy="77" r="3" fill="white"/>
+        <circle cx="118" cy="77" r="3" fill="white"/>
+        <ellipse cx="100" cy="100" rx="18" ry="12" fill="#f0f0f0"/>
+        <ellipse cx="100" cy="94" rx="6" ry="4" fill="#0a0f18"/>
+        <path d="M93,101 Q100,108 107,101" stroke="#0a0f18" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>
       <span class="logo-name">SNOWFOX</span>
     </div>
@@ -245,7 +238,7 @@ footer{padding:60px 5%;text-align:center;border-top:1px solid rgba(255,255,255,0
   <!-- ONE WORLD GLOBE -->
   <div class="globe-wrap">
     <h2 class="sec-title">🌐 One World Globe</h2>
-    <svg width="280" height="280" viewBox="0 0 200 200">
+    <svg class="globe-svg" width="280" height="280" viewBox="0 0 200 200">
       <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(0,210,255,0.25)" stroke-width="1.5"/>
       <ellipse cx="100" cy="100" rx="88" ry="34" fill="none" stroke="rgba(0,210,255,0.18)" stroke-width="1"/>
       <ellipse cx="100" cy="100" rx="52" ry="88" fill="none" stroke="rgba(0,210,255,0.18)" stroke-width="1"/>
@@ -338,23 +331,21 @@ footer{padding:60px 5%;text-align:center;border-top:1px solid rgba(255,255,255,0
   </section>
 
   <footer>
-    <!-- WHITE FOX IN FOOTER -->
-    <svg width="55" height="55" viewBox="0 0 100 110" fill="none" style="opacity:0.25;margin-bottom:18px">
-      <polygon points="18,58 28,8 46,50" fill="white"/>
-      <polygon points="82,58 72,8 54,50" fill="white"/>
-      <ellipse cx="50" cy="68" rx="36" ry="32" fill="white"/>
-      <ellipse cx="16" cy="74" rx="12" ry="9" fill="white"/>
-      <ellipse cx="84" cy="74" rx="12" ry="9" fill="white"/>
-      <ellipse cx="37" cy="61" rx="6" ry="7" fill="#0a0f18"/>
-      <ellipse cx="63" cy="61" rx="6" ry="7" fill="#0a0f18"/>
-      <ellipse cx="50" cy="73" rx="4.5" ry="3" fill="#0a0f18"/>
+    <svg width="55" height="55" viewBox="0 0 200 200" fill="none" style="opacity:0.2;margin-bottom:18px">
+      <ellipse cx="100" cy="130" rx="55" ry="45" fill="white"/>
+      <ellipse cx="100" cy="85" rx="45" ry="40" fill="white"/>
+      <polygon points="60,55 45,10 85,50" fill="white"/>
+      <polygon points="140,55 155,10 115,50" fill="white"/>
+      <ellipse cx="85" cy="80" rx="8" ry="9" fill="#0a0f18"/>
+      <ellipse cx="115" cy="80" rx="8" ry="9" fill="#0a0f18"/>
+      <ellipse cx="100" cy="94" rx="6" ry="4" fill="#0a0f18"/>
     </svg>
     <p class="footer-quote">"You came here as a stranger. You leave here as part of something bigger."</p>
     <p style="color:#333;margin-top:12px;font-size:0.9rem">SnowFox Peace Project &copy; 2026</p>
     <div class="admin-gear" onclick="adminLogin()">⚙</div>
   </footer>
 
-</div><!-- end #site -->
+</div>
 
 <!-- ADMIN MODAL -->
 <div id="admin-modal">
@@ -388,9 +379,7 @@ const app=initializeApp({
 });
 const db=getDatabase(app);
 
-/* ===========================
-   CINEMATIC INTRO TIMING
-   =========================== */
+/* ===== CINEMATIC INTRO ===== */
 const t1=document.getElementById('t1');
 const t2=document.getElementById('t2');
 const t3=document.getElementById('t3');
@@ -402,33 +391,24 @@ const site=document.getElementById('site');
 function show(el){el.classList.add('on')}
 function hide(el){el.classList.remove('on')}
 
-// Scene 1
 setTimeout(()=>{show(t1);ibar.style.width='20%'},500);
 setTimeout(()=>hide(t1),2800);
-// Scene 2
 setTimeout(()=>{show(t2);ibar.style.width='45%'},3800);
 setTimeout(()=>hide(t2),6200);
-// Scene 3
 setTimeout(()=>{show(t3);ibar.style.width='70%'},7200);
 setTimeout(()=>hide(t3),9800);
-// Logo
 setTimeout(()=>{show(ilogo);ibar.style.width='100%'},10800);
-// Open site
 setTimeout(()=>{
   intro.style.opacity='0';
   site.style.opacity='1';
   setTimeout(()=>{intro.style.display='none'},1600);
 },14000);
 
-/* ===========================
-   BAD WORDS FILTER
-   =========================== */
+/* ===== BAD WORDS FILTER ===== */
 const BAD=['stupid','idiot','hate','kill','ugly','dumb','damn','hell','loser','moron','die','murder','terror','violence','bomb','gun','drugs'];
 function clean(t){let r=t;BAD.forEach(w=>{r=r.replace(new RegExp(w,'gi'),'***')});return r}
 
-/* ===========================
-   GLOBAL PEACE WALL
-   =========================== */
+/* ===== PEACE WALL ===== */
 let allMsgs={};
 
 window.postMessage=()=>{
@@ -450,7 +430,6 @@ onValue(ref(db,'messages'),snap=>{
   c.innerHTML='';
   if(!snap.val()){
     document.getElementById('s-msg').innerText='0';
-    document.getElementById('a-msg').innerText='0';
     return;
   }
   allMsgs=snap.val();
@@ -493,9 +472,9 @@ window.addReact=(id,type)=>{
 };
 window.shareWA=(id)=>window.open(`https://wa.me/?text=${encodeURIComponent((allMsgs[id]?.text||'')+' — SnowFox Peace 2026')}`,'_blank');
 window.shareTW=(id)=>window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent((allMsgs[id]?.text||'')+' #SnowFoxPeace #Peace2026')}`,'_blank');
-window.copyM=(id)=>{navigator.clipboard.writeText(allMsgs[id]?.text||'');alert('Copied!')};
+window.copyM=(id)=>{navigator.clipboard.writeText(allMsgs[id]?.text||'');alert('Copied! ✅')};
 
-/* RANDOM MESSAGE */
+/* ===== RANDOM MESSAGE ===== */
 window.showRandom=()=>{
   const list=Object.values(allMsgs);
   if(!list.length)return;
@@ -503,9 +482,7 @@ window.showRandom=()=>{
   document.getElementById('random-msg').innerText=`"${m.text}"`;
 };
 
-/* ===========================
-   LETTERS TO STRANGERS
-   =========================== */
+/* ===== LETTERS TO STRANGERS ===== */
 window.postLetter=()=>{
   const t=document.getElementById('letter-input').value.trim();
   if(!t)return;
@@ -527,9 +504,7 @@ onValue(ref(db,'letters'),snap=>{
   });
 });
 
-/* ===========================
-   DAILY PEACE CHALLENGE
-   =========================== */
+/* ===== DAILY CHALLENGE ===== */
 const CHALLENGES=[
   "Compliment someone you disagree with.",
   "Listen to music from a different culture.",
@@ -550,9 +525,7 @@ window.completeChallenge=()=>{
   });
 };
 
-/* ===========================
-   WE STAND TOGETHER
-   =========================== */
+/* ===== WE STAND TOGETHER ===== */
 window.standTogether=()=>{
   get(ref(db,'stand')).then(s=>{
     set(ref(db,'stand'),(s.val()||0)+1);
@@ -565,9 +538,7 @@ onValue(ref(db,'stand'),s=>{
   document.getElementById('a-stand').innerText=v;
 });
 
-/* ===========================
-   PEACE PLEDGE
-   =========================== */
+/* ===== PEACE PLEDGE ===== */
 let pledged=localStorage.getItem('sfp_pledged');
 if(pledged){
   const btn=document.getElementById('pledge-btn');
@@ -591,9 +562,7 @@ onValue(ref(db,'pledges'),s=>{
   document.getElementById('a-pledge').innerText=v;
 });
 
-/* ===========================
-   INSPIRATIONAL QUOTES
-   =========================== */
+/* ===== INSPIRATIONAL QUOTES ===== */
 const QUOTES=[
   {t:"Peace begins with a smile.",a:"Mother Teresa"},
   {t:"An eye for an eye only ends up making the whole world blind.",a:"Mahatma Gandhi"},
@@ -613,9 +582,7 @@ renderQuote();
 window.nextQ=()=>{qi=(qi+1)%QUOTES.length;renderQuote()};
 window.prevQ=()=>{qi=(qi-1+QUOTES.length)%QUOTES.length;renderQuote()};
 
-/* ===========================
-   PEACE QUIZ
-   =========================== */
+/* ===== PEACE QUIZ ===== */
 const QUIZ=[
   {q:"What is the most important step toward peace?",o:["Winning wars","Understanding others","Ignoring problems","Building walls"],a:1},
   {q:"Which of these helps build peace?",o:["Spreading rumors","Active listening","Judging others","Staying silent"],a:1},
@@ -647,9 +614,7 @@ function renderQQ(){
 }
 window.answerQQ=(i)=>{if(i===QUIZ[qIdx].a)qScore++;qIdx++;renderQQ()};
 
-/* ===========================
-   ADMIN DASHBOARD
-   =========================== */
+/* ===== ADMIN DASHBOARD ===== */
 window.adminLogin=()=>{
   const u=prompt("Username:");
   if(!u)return;
@@ -679,7 +644,7 @@ function loadAdmin(){
   });
 }
 
-window.delMsg=(id)=>{if(confirm("Are you sure you want to delete this message?"))remove(ref(db,'messages/'+id))};
+window.delMsg=(id)=>{if(confirm("Delete this message?"))remove(ref(db,'messages/'+id))};
 window.pinMsg=(id,v)=>update(ref(db,'messages/'+id),{pinned:v});
 
 window.exportData=async()=>{
